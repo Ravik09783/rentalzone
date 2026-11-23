@@ -31,11 +31,11 @@ const Invoice = () => {
 
         if (isNumeric) {
           query = query.or(
-            `amount.ilike.%${searchTerm}%,customer_address.ilike.%${searchTerm}%,customer_name.ilike.%${searchTerm}%,event_venue.ilike.%${searchTerm}%,id.eq.${searchTerm}`
+            `amount.eq.${searchTerm},customer_phone.ilike.%${searchTerm}%,customer_address.ilike.%${searchTerm}%,customer_name.ilike.%${searchTerm}%,event_venue.ilike.%${searchTerm}%,id.eq.${searchTerm}`
           );
         } else {
           query = query.or(
-            `amount.ilike.%${searchTerm}%,customer_address.ilike.%${searchTerm}%,customer_name.ilike.%${searchTerm}%,event_venue.ilike.%${searchTerm}%`
+            `customer_address.ilike.%${searchTerm}%,customer_name.ilike.%${searchTerm}%,event_venue.ilike.%${searchTerm}%`
           );
         }
       }
