@@ -43,3 +43,6 @@ Thumbs.db
 
 # typescript
 *.tsbuildinfo
+
+# per-agent dev/build output dirs (NEXT_DIST_DIR)
+.next-*

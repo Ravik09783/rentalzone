@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens (see docs/design.md).
+ * ink   = the deep navy neutrals the site is built on (text, dark sections)
+ * brand = the crimson of the Rental Zone logo (actions, highlights)
+ */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink-50: #f5f6fa;
+  --color-ink-100: #eceef5;
+  --color-ink-200: #d6dae8;
+  --color-ink-300: #b1b9d0;
+  --color-ink-400: #8691b0;
+  --color-ink-500: #5f6b90;
+  --color-ink-600: #475275;
+  --color-ink-700: #333c5a;
+  --color-ink-800: #1f2541;
+  --color-ink-900: #121733;
+  --color-ink-950: #090c1f;
+
+  --color-brand-50: #fff1f3;
+  --color-brand-100: #ffe0e5;
+  --color-brand-200: #ffc5cf;
+  --color-brand-300: #ff9aab;
+  --color-brand-400: #f8607c;
+  --color-brand-500: #e42c52;
+  --color-brand-600: #c8102e;
+  --color-brand-700: #a80d27;
+  --color-brand-800: #8a0f24;
+  --color-brand-900: #731222;
+  --color-brand-950: #40050f;
+
+  --shadow-card: 0 1px 2px rgb(9 12 31 / 0.04), 0 12px 32px -16px rgb(9 12 31 / 0.16);
+  --shadow-card-hover: 0 2px 4px rgb(9 12 31 / 0.05), 0 24px 48px -20px rgb(9 12 31 / 0.28);
+  --shadow-glow: 0 12px 32px -10px rgb(200 16 46 / 0.55);
+  --shadow-glow-white: 0 12px 32px -12px rgb(255 255 255 / 0.35);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    100% {
+      transform: scale(1.8);
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-ink-800 antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-semibold tracking-tight text-ink-950;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-brand-600 text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Page gutter: the one max-width every section lines up to. */
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+/* Faint grid for dark hero backgrounds. */
+@utility bg-grid-dark {
+  background-image: linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+@utility bg-grid-light {
+  background-image: linear-gradient(rgb(9 12 31 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(9 12 31 / 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Brand gradient text, e.g. the highlighted word of a heading. */
+@utility text-gradient-brand {
+  @apply bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-transparent;
+}
+
+/* Hide scrollbars on horizontal chip rows while keeping them scrollable. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
