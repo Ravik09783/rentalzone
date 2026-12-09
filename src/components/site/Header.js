@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Clock, MapPin, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, Clock, LogIn, MapPin, Menu, Phone, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { Button, SmartLink, toTel, toWhatsApp } from "@/components/ui";
 import { RichText } from "@/components/site/RichText";
@@ -86,6 +86,16 @@ export default function Header({ site }) {
               </Button>
             </span>
           )}
+          {header.loginLabel && (
+            // Plain link: the admin is a separate app shell.
+            <a
+              href="/admin"
+              className="hidden h-9 items-center gap-1.5 rounded-full border border-white/15 px-3 text-sm font-medium text-white/75 transition hover:border-white/40 hover:text-white lg:inline-flex"
+            >
+              <LogIn className="size-4" />
+              {header.loginLabel}
+            </a>
+          )}
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -125,6 +135,15 @@ export default function Header({ site }) {
                     <ArrowRight className="size-5 text-white/30" />
                   </SmartLink>
                 ))}
+                {header.loginLabel && (
+                  <a
+                    href="/admin"
+                    className="flex items-center justify-between border-b border-white/10 py-4 font-display text-2xl font-semibold text-white/70"
+                  >
+                    {header.loginLabel}
+                    <LogIn className="size-5 text-white/30" />
+                  </a>
+                )}
               </nav>
 
               <div className="mt-8 grid gap-3">

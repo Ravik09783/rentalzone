@@ -18,6 +18,7 @@ export const defaults = {
   header: {
     cta: button("Get a quote", "/contact"),
     showPhone: true,
+    loginLabel: "Login",
   },
   contact: {
     addressLines: "Shop No. 3, Jarnail Enclave\nBhabat Road, Zirakpur\nPunjab - 140603",
@@ -105,6 +106,9 @@ export const schema = {
       fields: [
         link("cta", "Main button", { help: "Shown at the top right of every page and in the mobile bar." }),
         boolean("showPhone", "Show the main phone number in the header on large screens"),
+        text("loginLabel", "Admin login link text", {
+          help: "A small link to the admin login at the right of the header and in the phone menu. Leave empty to hide it.",
+        }),
       ],
     },
     {

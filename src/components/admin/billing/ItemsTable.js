@@ -40,7 +40,7 @@ const TABLE_COLS = "@2xl:grid-cols-[2rem_minmax(0,1fr)_4.5rem_4.5rem_6rem_6.5rem
 // on the first line; qty / days / rate / amount / actions on the second).
 // Enter in the rate cell moves to the next row (adding one after the last);
 // Tab flows across the cells naturally.
-export default function ItemsTable({ items, onChange, searchItems, error, idPrefix = "inv" }) {
+export default function ItemsTable({ items, onChange, searchItems, onHideItem, error, idPrefix = "inv" }) {
   const rootRef = useRef(null);
 
   const focusCell = (row, field) => {
@@ -130,6 +130,8 @@ export default function ItemsTable({ items, onChange, searchItems, error, idPref
               getSuggestions={searchItems}
               renderSuggestion={ItemSuggestion}
               onSelect={(s) => pickSuggestion(i, s)}
+              onHide={onHideItem}
+              hideLabel="Don't suggest this item"
               placeholder="Description, e.g. JBL sound system"
               data-cell={`description-${i}`}
               aria-label={`Item ${i + 1} description`}

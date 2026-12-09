@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { toast } from "react-toastify";
-import { Copy, Download, FilePlus2, Hash, Save } from "lucide-react";
+import { Copy, Download, Eye, FilePlus2, Hash, Save } from "lucide-react";
 import { Badge, Button, Field, Input, Spinner } from "@/components/ui";
 import {
   MIGRATION_HINT,
@@ -17,6 +17,7 @@ import {
   generatePDF,
   invoiceRowToForm,
   isMissingColumnError,
+  markQuotationConverted,
   saveInvoice,
   todayISO,
   validateInvoiceForm,
@@ -71,6 +72,7 @@ export default function Billing() {
   const suggestions = useSuggestions();
   const handledRef = useRef(null);
   const hintedRef = useRef(false);
+  const [fromQuotation, setFromQuotation] = useState(null); // quotation id to mark converted after the first save
 
   useUnsavedWarning(dirty);
 
@@ -125,8 +127,10 @@ export default function Billing() {
       }
       const handoff = takeHandoff();
       if (handoff) {
-        load({ ...emptyInvoiceForm(), ...handoff, id: null, invoiceDate: todayISO() });
-        toast.info("Quotation copied in — review and save it as an invoice.");
+        const { quotationId, ...data } = handoff;
+        load({ ...emptyInvoiceForm(), ...data, id: null, invoiceDate: todayISO() });
+        setFromQuotation(quotationId ?? null);
+        toast.info(quotationId ? `Quotation #${quotationId} copied in — review and save it as an invoice.` : "Quotation copied in — review and save it as an invoice.");
       }
     };
     run();
@@ -186,6 +190,13 @@ export default function Billing() {
       }
       suggestions.refresh();
       if (wasNew) refreshNumber();
+      if (wasNew && fromQuotation) {
+        // Best effort: the quotation table may not exist yet.
+        markQuotationConverted(fromQuotation, row.id)
+          .then(() => toast.info(`Quotation #${fromQuotation} marked as converted.`))
+          .catch((e) => console.warn("Could not mark the quotation converted", e));
+        setFromQuotation(null);
+      }
       if (withPdf) await makePdf(row.id, next);
     } catch (e) {
       console.error(e);
@@ -214,6 +225,7 @@ export default function Billing() {
     if (!confirmDiscard()) return;
     load(emptyInvoiceForm());
     setErrors({});
+    setFromQuotation(null);
     handledRef.current = "none";
     setUrl("");
     refreshNumber();
@@ -259,11 +271,18 @@ export default function Billing() {
     }
   };
 
+  const showHidden = () => {
+    const n = suggestions.clearHidden();
+    toast.success(n ? `${n} hidden suggestion${n === 1 ? "" : "s"} will show again.` : "No suggestions were hidden.");
+  };
+  const hiddenItem = { label: `Show hidden suggestions${suggestions.hiddenCount ? ` (${suggestions.hiddenCount})` : ""}`, icon: <Eye />, onClick: showHidden, disabled: !suggestions.hiddenCount };
+
   const menuItems = [
     { label: "New invoice", icon: <FilePlus2 />, onClick: newInvoice },
     { label: "Edit invoice #…", icon: <Hash />, onClick: () => setShowEdit(true) },
     { label: "Duplicate last invoice", icon: <Copy />, onClick: duplicateLast },
     { label: "Download PDF only", icon: <Download />, onClick: downloadOnly, disabled: !!busy },
+    hiddenItem,
   ];
 
   const actions = (
@@ -286,6 +305,7 @@ export default function Billing() {
       <Button variant="primary" shape="rounded" icon={<Download />} onClick={() => save({ withPdf: true })} disabled={!!busy} loading={busy === "pdf"}>
         Save &amp; download PDF
       </Button>
+      <ActionsMenu items={[hiddenItem]} label="More" />
     </>
   );
 
@@ -317,6 +337,7 @@ export default function Billing() {
           Unsaved changes
         </Badge>
       )}
+      {fromQuotation && !editing && <Badge tone="info">From quotation #{fromQuotation}</Badge>}
       {busy === "load" && <Spinner size="sm" className="text-ink-400" />}
       {suggestions.status === "loading" && <span className="text-xs text-ink-400">Loading suggestions…</span>}
       {suggestions.status === "error" && !suggestions.index && <span className="text-xs text-amber-700">Suggestions unavailable (can&apos;t read past invoices)</span>}
@@ -369,11 +390,11 @@ export default function Billing() {
       </Panel>
 
       <Panel title="Customer">
-        <CustomerFields form={form} errors={errors} onField={setField} searchCustomers={suggestions.searchCustomers} />
+        <CustomerFields form={form} errors={errors} onField={setField} searchCustomers={suggestions.searchCustomers} onHideCustomer={suggestions.hideCustomer} />
       </Panel>
 
       <Panel title="Items" description="Start typing a description to reuse past items with their last rate.">
-        <ItemsTable items={form.items} onChange={setItems} searchItems={suggestions.searchItems} error={errors.items} />
+        <ItemsTable items={form.items} onChange={setItems} searchItems={suggestions.searchItems} onHideItem={suggestions.hideItem} error={errors.items} />
       </Panel>
 
       <Panel title="Totals">

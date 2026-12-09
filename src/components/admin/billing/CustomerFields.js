@@ -29,7 +29,7 @@ export function CustomerSuggestion(c, { byPhone } = {}) {
 
 // Customer block: name and phone both autocomplete from past invoices
 // (matching name or phone); picking one fills name, phone and address.
-export default function CustomerFields({ form, errors = {}, onField, searchCustomers, idPrefix = "inv" }) {
+export default function CustomerFields({ form, errors = {}, onField, searchCustomers, onHideCustomer, idPrefix = "inv" }) {
   const pick = (c) => {
     onField("customerName", c.name);
     if (c.phone) onField("customerPhone", c.phone);
@@ -46,6 +46,8 @@ export default function CustomerFields({ form, errors = {}, onField, searchCusto
           getSuggestions={searchCustomers}
           renderSuggestion={(c) => CustomerSuggestion(c)}
           onSelect={pick}
+          onHide={onHideCustomer}
+          hideLabel="Don't suggest this customer"
           invalid={!!errors.customerName}
           placeholder="M/s …"
           name="customer_name"
@@ -59,6 +61,8 @@ export default function CustomerFields({ form, errors = {}, onField, searchCusto
           getSuggestions={(q, limit) => (String(q).replace(/\D/g, "").length >= 3 ? searchCustomers(q, limit) : [])}
           renderSuggestion={(c) => CustomerSuggestion(c, { byPhone: true })}
           onSelect={pick}
+          onHide={onHideCustomer}
+          hideLabel="Don't suggest this customer"
           openOnFocus={false}
           invalid={!!errors.customerPhone}
           inputMode="tel"
