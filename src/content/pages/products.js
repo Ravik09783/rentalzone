@@ -23,9 +23,10 @@ import {
 
 export const defaults = {
   seo: {
-    title: "Equipment Rentals & Prices",
+    title: "Equipment on Rent with Prices: Sound, Projector, LED TV, DJ",
     description:
-      "Rent PA systems, wireless mics, DJ packages, smart TVs, projectors and screens in Zirakpur and the Chandigarh Tricity. Transparent per-day prices, delivery and setup included on request.",
+      "Per-day prices for PA systems, wireless mics, DJ packages, smart TVs, projectors and screens on rent in Zirakpur, Mohali, Chandigarh and Panchkula. Add items to a quote list and send it in one go.",
+    keywords: ["sound system rent price","projector on rent price","LED TV on rent","DJ package price","mic on rent","speaker kiraye par","projector kiraye par","TV kiraye par","साउंड सिस्टम किराये पर"],
   },
   hero: {
     eyebrow: "Equipment & prices",

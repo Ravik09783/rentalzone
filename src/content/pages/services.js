@@ -19,15 +19,16 @@ import {
 
 export const defaults = {
   seo: {
-    title: "Rental Services",
+    title: "Event Services on Rent: DJ, LED Wall, Sound, Decor & Photography",
     description:
-      "Sound, projection, lighting, conference tech, laptops and full event packages on rent in Zirakpur and the Chandigarh Tricity. Delivered, set up and tested since 2008.",
+      "DJ and sound systems, LED walls, projectors, stage lights, photography, drone shoots, flower decoration and event packages in Zirakpur, Mohali, Chandigarh, Panchkula, Kharar and Dera Bassi since 2008.",
+    keywords: ["event services Zirakpur","event management Mohali","wedding DJ and decoration","photographer Zirakpur","drone shoot Mohali","flower decoration Zirakpur","stage lighting on rent","shaadi ka pura intezaam","phoolon ki sajavat","शादी के लिए डीजे"],
   },
   // `title` and `subtitle` are the hero heading and subheading (kept at the top
   // level so content saved by the older editor still applies).
   title: "Rental services for **every kind of event**",
   subtitle:
-    "Sound, projection, lighting, conference tech and laptops, delivered and set up across the Chandigarh Tricity. One call, and the gear is sorted.",
+    "DJ and sound, LED walls, projection, lighting, photography, drone shoots and flower decoration, delivered and set up across the Chandigarh Tricity. One call, and your event is sorted.",
   hero: {
     eyebrow: "Our services",
     primaryButton: button("Get a quote", "/contact"),
@@ -49,6 +50,7 @@ export const defaults = {
         "Conference sound systems",
       ],
       note: "Cables, stands and basic setup included",
+      link: button("Sound system details & prices", "/services/sound-system-on-rent"),
     },
     {
       icon: "monitor",
@@ -63,6 +65,7 @@ export const defaults = {
         "Interactive flat panels",
       ],
       note: "Daily and weekly rates available",
+      link: button("Projector details & prices", "/services/projector-on-rent"),
     },
     {
       icon: "sun",
@@ -77,6 +80,7 @@ export const defaults = {
         "DJ booth packages",
       ],
       note: "Custom lighting designs for special events",
+      link: button("Stage lighting details", "/services/stage-lighting-on-rent"),
     },
     {
       icon: "mic",
@@ -119,6 +123,63 @@ export const defaults = {
         "Virtual event production",
       ],
       note: "Packages built around your event and budget",
+      link: button("Complete event setup", "/services/event-setup"),
+    },
+    {
+      icon: "layers",
+      color: "pink",
+      title: "LED walls",
+      description: "A bright video wall behind the stage for weddings, launches and shows, built to the size your stage needs.",
+      features: [
+        "Wall size built to your stage",
+        "Videos, slides and live camera feed",
+        "Operator through the event",
+        "Indoor halls and lawns",
+      ],
+      note: "Priced by size and number of days",
+      link: button("LED wall details", "/services/led-wall-on-rent"),
+    },
+    {
+      icon: "music",
+      color: "purple",
+      title: "DJ for weddings and parties",
+      description: "A DJ who reads the crowd, sound with real bass and lights that move with the music.",
+      features: [
+        "DJ with complete setup",
+        "Speakers, subwoofers and console",
+        "Moving heads, par lights and fog",
+        "Wireless mic for announcements",
+      ],
+      note: "DJ setup packages from ₹3,000/day",
+      link: button("DJ details & prices", "/services/dj-service"),
+    },
+    {
+      icon: "camera",
+      color: "blue",
+      title: "Photography, video and drones",
+      description: "Candid and traditional photos, full videos, highlight films and drone shots for weddings and events.",
+      features: [
+        "Candid and traditional photography",
+        "Event videos and highlight films",
+        "Drone shoot (airspace checked first)",
+        "Cameras on rent, with or without a cameraman",
+      ],
+      note: "Live feed to the LED wall on request",
+      link: button("Photography details", "/services/photography-videography"),
+    },
+    {
+      icon: "flower",
+      color: "pink",
+      title: "Flower decoration",
+      description: "Fresh or artificial flowers for stages, mandaps, entrances, cars and homes, in the colours you choose.",
+      features: [
+        "Stage and mandap decoration",
+        "Entrance gates and walkways",
+        "Wedding car decoration",
+        "Home decoration for functions",
+      ],
+      note: "Send us photos of designs you like",
+      link: button("Flower decoration details", "/services/flower-decoration"),
     },
   ],
   enquireButton: button("Enquire about this", "/contact"),
@@ -243,6 +304,7 @@ export const schema = {
             textarea("description", "Description"),
             textList("features", "What's included", { itemLabel: "Item" }),
             text("note", "Note at the bottom"),
+            link("link", "Details page link", { help: "Optional. A button to the service's own page, e.g. /services/led-wall-on-rent." }),
           ],
           { itemLabel: "Service", titleKey: "title" }
         ),

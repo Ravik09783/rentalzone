@@ -15,6 +15,7 @@ import * as products from "./pages/products";
 import * as gallery from "./pages/gallery";
 import * as contact from "./pages/contact";
 import * as terms from "./pages/terms";
+import * as local from "./pages/local";
 
 export const PAGE_SCHEMAS = {
   site: site.schema,
@@ -25,4 +26,5 @@ export const PAGE_SCHEMAS = {
   gallery: gallery.schema,
   contact: contact.schema,
   terms: terms.schema,
+  local: local.schema,
 };

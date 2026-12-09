@@ -12,6 +12,7 @@ import ProductsView from "@/components/site/ProductsView";
 import GalleryView from "@/components/site/GalleryView";
 import ContactView from "@/components/site/ContactView";
 import TermsView from "@/components/site/TermsView";
+import LocalHubView from "@/components/site/local/LocalHubView";
 import { PREVIEW_MESSAGE, PREVIEW_READY_MESSAGE } from "@/components/admin/editor/previewProtocol";
 
 // The page shell of the public site, fed by the editor through postMessage.
@@ -25,6 +26,7 @@ const VIEWS = {
   gallery: GalleryView,
   contact: ContactView,
   terms: TermsView,
+  local: LocalHubView,
 };
 
 export default function PreviewFrame({ slug, initialSite, initialContent }) {

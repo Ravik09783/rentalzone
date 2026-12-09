@@ -38,7 +38,7 @@ export const defaults = {
   footer: {
     title: "BHARDWAJ ELECTRICALS",
     about:
-      "Your trusted partner for premium event equipment rentals in Mohali. We provide top-quality audio/visual equipment for conferences, exhibitions, weddings, and corporate events.",
+      "Event equipment on rent across Zirakpur, Chandigarh, Mohali, Panchkula, Kharar and Dera Bassi: DJ and sound, LED walls, projectors, LED TVs, lights, photography, drone shoots and flower decoration for weddings, parties and corporate events.",
     quickLinksTitle: "Quick Links",
     quickLinks: [
       button("Home", "/"),
@@ -67,6 +67,9 @@ export const defaults = {
     ],
     copyright: "Bhardwaj Electricals. All rights reserved.",
     bottomLinks: [button("Terms & rental agreement", "/terms")],
+  },
+  search: {
+    googleVerification: "",
   },
   stickyContact: {
     callLabel: "Call now",
@@ -162,6 +165,16 @@ export const schema = {
         list("bottomLinks", "Bottom links", [text("label", "Text"), link("href", "Goes to", { linkOnly: true })], {
           itemLabel: "Link",
           titleKey: "label",
+        }),
+      ],
+    },
+    {
+      title: "Google Search Console",
+      key: "search",
+      collapsed: true,
+      fields: [
+        textarea("googleVerification", "Verification code (HTML tag method)", {
+          help: "Only needed for the “HTML tag” method in Search Console: paste the code, or the whole <meta …> line. One per line. The site is already verified with the HTML file method.",
         }),
       ],
     },

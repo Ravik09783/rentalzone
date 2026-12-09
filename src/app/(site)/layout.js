@@ -10,8 +10,23 @@ import { getPageContent } from "@/lib/content";
 // hourly refresh is only a safety net.
 export const revalidate = 3600;
 
+// Search Console "HTML tag" codes from Site settings: one per line, either the
+// code itself or the whole <meta …> line.
+const verificationCodes = (raw) =>
+  String(raw ?? "")
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .map((line) => line.match(/content=["']([^"']+)["']/)?.[1] ?? line.replace(/^google-site-verification\s*[=:]\s*/i, ""))
+    .filter((code) => /^[\w-]{20,}$/.test(code));
+
+export async function generateMetadata() {
+  const site = await getPageContent("site");
+  const codes = verificationCodes(site.search?.googleVerification);
+  return codes.length ? { verification: { google: codes } } : {};
+}
+
 export default async function SiteLayout({ children }) {
-  const [site, products] = await Promise.all([getPageContent("site"), getPageContent("products")]);
+  const [site, products, local] = await Promise.all([getPageContent("site"), getPageContent("products"), getPageContent("local")]);
 
   return (
     // The quote drawer lives here so it opens from the header on every page;
@@ -21,11 +36,11 @@ export default async function SiteLayout({ children }) {
       <div className="flex min-h-screen flex-col bg-ink-950 pb-16 md:pb-0">
         <Header site={site} />
         <main className="flex-1 bg-white">{children}</main>
-        <Footer site={site} />
+        <Footer site={site} local={local} />
       </div>
       <FloatingContact site={site} />
       <AdminEditButton />
-      <LocalBusinessJsonLd site={site} />
+      <LocalBusinessJsonLd site={site} local={local} />
     </QuoteProvider>
   );
 }

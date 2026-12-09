@@ -44,6 +44,11 @@ export default function ServiceCard({ service, index, id, wide = false, enquireB
             ))}
           </ul>
         )}
+        {service.link?.label && service.link?.href && (
+          <Button href={service.link.href} variant="soft" size="sm" iconRight={<ArrowRight />} className="mt-6">
+            {service.link.label}
+          </Button>
+        )}
       </div>
       {(service.note || (enquireButton?.label && enquireHref)) && (
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink-100 bg-ink-50/70 px-6 py-4 sm:px-8">

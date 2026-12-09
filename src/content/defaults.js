@@ -13,6 +13,7 @@ import * as products from "./pages/products";
 import * as gallery from "./pages/gallery";
 import * as contact from "./pages/contact";
 import * as terms from "./pages/terms";
+import * as local from "./pages/local";
 
 export const DEFAULT_CONTENT = {
   site: site.defaults,
@@ -23,6 +24,7 @@ export const DEFAULT_CONTENT = {
   gallery: gallery.defaults,
   contact: contact.defaults,
   terms: terms.defaults,
+  local: local.defaults,
 };
 
 export const PAGE_SLUGS = Object.keys(DEFAULT_CONTENT);
