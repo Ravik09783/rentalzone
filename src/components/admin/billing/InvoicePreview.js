@@ -255,8 +255,13 @@ export function QuotationPaper({ form, number, totals, className }) {
               <b>Quotation No.:</b> {number}
             </div>
             <div>
-              <b>Quotation Date:</b> {formatInvoiceDate(form.invoiceDate)}
+              <b>Quotation Date:</b> {formatInvoiceDate(form.quotationDate ?? form.invoiceDate)}
             </div>
+            {form.validUntil && (
+              <div>
+                <b>Valid Until:</b> {formatInvoiceDate(form.validUntil)}
+              </div>
+            )}
           </div>
           <div className="space-y-1.5 self-end">
             <div>M/s {form.customerName || <span className="text-ink-400">Customer name</span>}</div>

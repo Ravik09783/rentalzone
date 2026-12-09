@@ -18,6 +18,8 @@ export default function Autocomplete({
   getSuggestions,
   renderSuggestion,
   onSelect,
+  onHide,
+  hideLabel = "Don't suggest this again",
   onKeyDown,
   onBlur,
   onFocus,
@@ -140,15 +142,37 @@ export default function Autocomplete({
                 onMouseEnter={() => setActive(i)}
                 onClick={() => pick(item)}
                 className={cn(
-                  "cursor-pointer px-3 py-2 text-sm transition-colors",
+                  "flex cursor-pointer items-center gap-2 px-3 py-2 text-sm transition-colors",
                   i === activeIndex ? "bg-brand-50 text-ink-950" : "text-ink-800 hover:bg-ink-50"
                 )}
               >
-                {renderSuggestion(item, { active: i === activeIndex })}
+                <div className="min-w-0 flex-1">{renderSuggestion(item, { active: i === activeIndex })}</div>
+                {onHide && (
+                  <button
+                    type="button"
+                    tabIndex={-1}
+                    aria-label={hideLabel}
+                    title={hideLabel}
+                    data-hide
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onHide(item);
+                    }}
+                    className="flex size-6 shrink-0 items-center justify-center rounded-md text-ink-400 hover:bg-ink-200 hover:text-ink-900"
+                  >
+                    <span aria-hidden="true">×</span>
+                  </button>
+                )}
               </li>
             ))}
           </ul>
-          {hint && <div className="hidden border-t border-ink-100 bg-ink-50 px-3 py-1.5 text-[11px] text-ink-500 sm:block">{hint}</div>}
+          {hint && (
+            <div className="hidden border-t border-ink-100 bg-ink-50 px-3 py-1.5 text-[11px] text-ink-500 sm:block">
+              {hint}
+              {onHide && " · × hides a suggestion"}
+            </div>
+          )}
         </div>
       )}
     </div>

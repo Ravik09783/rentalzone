@@ -740,6 +740,7 @@ export const generateQuotationPDF = (options) => {
     eventVenue = "",
     quotationNo = "",
     quotationDate = "",
+    validUntil = "",
     customerName = "",
     customerAddress = "",
     customerPhone = "",
@@ -828,10 +829,17 @@ export const generateQuotationPDF = (options) => {
   doc.setFont("helvetica", "normal");
   doc.text(formatInvoiceDate(quotationDate) || "", 40, yPos);
   yPos += 8;
+  if (validUntil) {
+    doc.setFont("helvetica", "bold");
+    doc.text("Valid Until:", 14, yPos);
+    doc.setFont("helvetica", "normal");
+    doc.text(formatInvoiceDate(validUntil) || "", 40, yPos);
+    yPos += 8;
+  }
 
-  doc.text(`M/s ${customerName}`, 100, yPos - 16);
-  doc.text(doc.splitTextToSize(`Address: ${customerAddress}`, 95)[0] ?? "", 100, yPos - 8);
-  doc.text(`Phone Number: ${customerPhone}`, 100, yPos);
+  doc.text(`M/s ${customerName}`, 100, yPos - 16 - (validUntil ? 8 : 0));
+  doc.text(doc.splitTextToSize(`Address: ${customerAddress}`, 95)[0] ?? "", 100, yPos - 8 - (validUntil ? 8 : 0));
+  doc.text(`Phone Number: ${customerPhone}`, 100, yPos - (validUntil ? 8 : 0));
   yPos += 10;
 
   const drawTableHeader = () => {
@@ -905,4 +913,155 @@ export const generateQuotationPDF = (options) => {
 
   if (save) doc.save(`quotation_${quotationNo || "draft"}.pdf`);
   return doc;
+};
+
+/* ============================================================
+   QUOTATIONS (table public.quotation, migration 004)
+   ============================================================ */
+export const QUOTATION_STATUSES = {
+  draft: { label: "Draft", tone: "neutral" },
+  sent: { label: "Sent", tone: "info" },
+  accepted: { label: "Accepted", tone: "success" },
+  rejected: { label: "Rejected", tone: "danger" },
+  converted: { label: "Converted to invoice", tone: "brand" },
+};
+
+export const QUOTATION_MIGRATION_HINT =
+  "Saved quotations need the quotation table: run supabase/migrations/004_quotations.sql in the Supabase SQL Editor. Downloading the PDF still works.";
+
+// True when the table itself is missing (migration not run).
+export const isMissingTableError = (error) =>
+  !!error && (error.code === "42P01" || error.code === "PGRST205" || /relation .* does not exist|could not find the table/i.test(error.message || ""));
+
+const addDays = (iso, days) => {
+  const d = /^\d{4}-\d{2}-\d{2}$/.test(String(iso)) ? new Date(`${iso}T00:00:00`) : new Date(iso);
+  if (isNaN(d)) return "";
+  d.setDate(d.getDate() + days);
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+};
+
+export const emptyQuotationForm = () => {
+  const today = todayISO();
+  return {
+    id: null,
+    quotationDate: today,
+    validUntil: addDays(today, 30),
+    eventDate: today,
+    eventVenue: "",
+    customerName: "",
+    customerPhone: "",
+    customerAddress: "",
+    items: [emptyItem()],
+    discount: "",
+    notes: "",
+    status: "draft",
+    invoiceId: null,
+  };
+};
+
+export const quotationRowToForm = (row) => ({
+  id: row.id,
+  quotationDate: row.quotation_date || todayISO(),
+  validUntil: row.valid_until || "",
+  eventDate: row.event_date || "",
+  eventVenue: row.event_venue ?? "",
+  customerName: row.customer_name ?? "",
+  customerPhone: row.customer_phone ?? "",
+  customerAddress: row.customer_address ?? "",
+  items: normaliseItems(row.items?.length ? row.items : [emptyItem()]),
+  discount: discountFromRow(row) || "",
+  notes: row.notes ?? "",
+  status: QUOTATION_STATUSES[row.status] ? row.status : "draft",
+  invoiceId: row.invoice_id ?? null,
+});
+
+export const quotationFormToRow = (form) => {
+  const items = cleanItems(form.items);
+  const { total } = computeTotals(items, form.discount);
+  return {
+    quotation_date: form.quotationDate || todayISO(),
+    valid_until: form.validUntil || null,
+    event_date: form.eventDate || null,
+    event_venue: form.eventVenue?.trim() ?? "",
+    customer_name: form.customerName?.trim() ?? "",
+    customer_phone: form.customerPhone?.trim() ?? "",
+    customer_address: form.customerAddress?.trim() ?? "",
+    items,
+    amount: total,
+    notes: form.notes?.trim() || null,
+    status: QUOTATION_STATUSES[form.status] ? form.status : "draft",
+    updated_at: new Date().toISOString(),
+  };
+};
+
+// Quotation form → invoice form (for "Convert to invoice").
+export const quotationToInvoiceForm = (form) => ({
+  ...emptyInvoiceForm(),
+  eventDate: form.eventDate || todayISO(),
+  eventVenue: form.eventVenue ?? "",
+  customerName: form.customerName ?? "",
+  customerPhone: form.customerPhone ?? "",
+  customerAddress: form.customerAddress ?? "",
+  items: normaliseItems(form.items),
+  discount: form.discount ?? "",
+  notes: [form.id ? `From quotation #${form.id}` : "From a quotation", form.notes].filter(Boolean).join("\n"),
+});
+
+export const validateQuotationForm = (form) => {
+  const errors = validateInvoiceForm({ ...form, invoiceDate: form.quotationDate, paymentStatus: "pending" });
+  if (errors.invoiceDate) {
+    errors.quotationDate = "Pick the quotation date.";
+    delete errors.invoiceDate;
+  }
+  if (form.validUntil && form.quotationDate && form.validUntil < form.quotationDate) errors.validUntil = "Valid-until can't be before the quotation date.";
+  return errors;
+};
+
+export const fetchNextQuotationNumber = async () => {
+  const { data, error } = await supabase().from("quotation").select("id").order("id", { ascending: false }).limit(1);
+  if (error) throw error;
+  return (data?.[0]?.id ?? 0) + 1;
+};
+
+export const fetchQuotationById = async (id) => {
+  const { data, error } = await supabase().from("quotation").select("*").eq("id", id).maybeSingle();
+  if (error) throw error;
+  return data;
+};
+
+// Latest quotations, optionally filtered by number, name or phone.
+export const fetchRecentQuotations = async ({ search = "", limit = 20 } = {}) => {
+  let q = supabase()
+    .from("quotation")
+    .select("id, created_at, quotation_date, valid_until, customer_name, customer_phone, amount, status, invoice_id, items, event_date, event_venue, customer_address, notes")
+    .order("id", { ascending: false })
+    .limit(limit);
+  const s = String(search).trim();
+  if (s) {
+    const safe = s.replace(/[,()]/g, " ");
+    q = /^\d+$/.test(s) ? q.or(`id.eq.${s},customer_phone.ilike.%${safe}%`) : q.or(`customer_name.ilike.%${safe}%,customer_phone.ilike.%${safe}%`);
+  }
+  const { data, error } = await q;
+  if (error) throw error;
+  return data || [];
+};
+
+export const saveQuotation = async (form) => {
+  const row = quotationFormToRow(form);
+  const q = supabase().from("quotation");
+  const { data, error } = form.id
+    ? await q.update(row).eq("id", form.id).select().single()
+    : await q.insert({ ...row, created_at: new Date().toISOString() }).select().single();
+  if (error) throw error;
+  return data;
+};
+
+// After the converted invoice is saved: link it and mark the quotation converted.
+export const markQuotationConverted = async (quotationId, invoiceId) => {
+  const { error } = await supabase()
+    .from("quotation")
+    .update({ status: "converted", invoice_id: invoiceId, updated_at: new Date().toISOString() })
+    .eq("id", quotationId);
+  if (error) throw error;
 };
