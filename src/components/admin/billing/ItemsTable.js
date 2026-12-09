@@ -8,6 +8,11 @@ import { emptyItem, itemAmount, round2, toNumber } from "@/lib/invoice";
 import Autocomplete from "./Autocomplete";
 
 const fmt = (n) => (n === "" || Number.isNaN(toNumber(n)) ? "—" : "₹" + round2(toNumber(n)).toLocaleString("en-IN"));
+// An empty rate on a described row is billed as ₹0, so show ₹0 rather than "—".
+const rowAmount = (it) =>
+  it.amount === "" && String(it.description ?? "").trim() && String(it.rate ?? "").trim() === ""
+    ? itemAmount({ ...it, rate: 0 })
+    : it.amount;
 const fmtDate = (ms) => (ms ? new Date(ms).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "");
 
 export function ItemSuggestion(e) {
@@ -156,7 +161,7 @@ export default function ItemsTable({ items, onChange, searchItems, onHideItem, e
                 </div>
               ))}
 
-              <div className="ml-auto flex h-9 items-center justify-end text-sm font-semibold tabular-nums text-ink-900 @2xl:ml-0">{fmt(it.amount)}</div>
+              <div className="ml-auto flex h-9 items-center justify-end text-sm font-semibold tabular-nums text-ink-900 @2xl:ml-0">{fmt(rowAmount(it))}</div>
 
               <div className="flex items-center justify-end">
                 <Button variant="ghost" size="xs" shape="rounded" iconOnly icon={<ArrowUp />} onClick={() => move(i, -1)} disabled={i === 0} aria-label="Move up">
