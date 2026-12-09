@@ -20,9 +20,10 @@ import {
 
 export const defaults = {
   seo: {
-    title: "About",
+    title: "About Rental Zone: Event Rentals in Zirakpur Since 2008",
     description:
-      "Rohit Bhardwaj has served the Chandigarh Tricity with event equipment rentals and AV solutions since 2008. Meet the team behind Rental Zone.",
+      "Rental Zone (Bhardwaj Electricals) has supplied DJ, sound, LED walls, projectors and event setups across Zirakpur, Mohali, Chandigarh and Panchkula since 2008. Meet the team.",
+    keywords: ["Rental Zone","Bhardwaj Electricals","event rental company Zirakpur","Rohit Bhardwaj","event equipment Tricity"],
   },
   eyebrow: "About Rental Zone",
   image:

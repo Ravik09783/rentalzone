@@ -8,9 +8,10 @@ import { text, textarea, group, list, seoSection, BOLD_HELP } from "../helpers";
 
 export const defaults = {
   seo: {
-    title: "Contact",
+    title: "Contact Rental Zone, Zirakpur: Call or WhatsApp for a Quote",
     description:
-      "Call, WhatsApp or message Rental Zone in Zirakpur for sound, projector, LED TV and lighting rentals across the Chandigarh Tricity. Same-day quotes.",
+      "Call or WhatsApp Rental Zone on Bhabat Road, Zirakpur for DJ, sound, LED wall, projector, lighting, photography and decoration on rent across the Chandigarh Tricity. Same-day quotes.",
+    keywords: ["Rental Zone contact number","event rental near me","DJ near me Zirakpur","LED wall near me","Bhabat Road Zirakpur"],
   },
   eyebrow: "Contact",
   title: "Talk to a **real person** about your event",

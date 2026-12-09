@@ -1,6 +1,7 @@
 import "./globals.css";
 import localFont from "next/font/local";
 import Toaster from "@/components/Toaster";
+import { SITE_URL } from "@/lib/site-url";
 
 // Self-hosted variable fonts (Google Fonts' latin subsets), so builds never
 // depend on fonts.googleapis.com being reachable.
@@ -18,6 +19,8 @@ const sora = localFont({
 });
 
 export const metadata = {
+  // Turns relative canonical / Open Graph URLs into full ones.
+  metadataBase: new URL(SITE_URL),
   title: "Bhardwaj Electricals",
   description: "Event equipment rentals in the Chandigarh Tricity.",
   manifest: "/manifest.json",
@@ -30,7 +33,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${sora.variable}`}>
+    <html lang="en-IN" className={`${inter.variable} ${sora.variable}`}>
       <body>
         {children}
         <Toaster />

@@ -3,6 +3,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import { SmartLink, toTel } from "@/components/ui";
 import { RichText } from "./RichText";
+import { areaPath, localPages, servicePath } from "./local/utils";
 
 // Brand icons come from react-icons (lucide has none).
 const SOCIALS = [
@@ -16,9 +17,12 @@ function Heading({ children }) {
   return <h3 className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-white/50">{children}</h3>;
 }
 
-export default function Footer({ site }) {
+export default function Footer({ site, local }) {
   const { footer, contact, social } = site;
   const socials = SOCIALS.filter(([key]) => social[key]);
+  // Service and area landing pages, linked from every page so Google finds them.
+  const localServices = localPages(local?.services);
+  const localAreas = localPages(local?.areas);
 
   return (
     <footer className="relative overflow-hidden bg-ink-950 text-ink-300">
@@ -98,6 +102,39 @@ export default function Footer({ site }) {
             </p>
           </div>
         </div>
+
+        {(localServices.length > 0 || localAreas.length > 0) && (
+          <div className="mt-14 grid gap-10 border-t border-white/10 pt-8 lg:grid-cols-12">
+            {localServices.length > 0 && (
+              <div className="lg:col-span-7">
+                <Heading>{local.labels?.footerServicesTitle}</Heading>
+                <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
+                  {localServices.map((s) => (
+                    <li key={s.slug}>
+                      <Link href={servicePath(s.slug)} className="text-ink-300 transition hover:text-white">
+                        {s.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {localAreas.length > 0 && (
+              <div className="lg:col-span-5">
+                <Heading>{local.labels?.footerAreasTitle}</Heading>
+                <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
+                  {localAreas.map((a) => (
+                    <li key={a.slug}>
+                      <Link href={areaPath(a.slug)} className="text-ink-300 transition hover:text-white">
+                        {a.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
 
         {footer.categories.length > 0 && (
           <div className="mt-14 border-t border-white/10 pt-8">

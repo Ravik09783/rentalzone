@@ -46,6 +46,8 @@ export const ICON_LABELS = {
   "outline-lock": "Lock (outline)",
   "outline-shield-check": "Shield with check (outline)",
   "outline-calendar": "Calendar (outline)",
+  flower: "Flower",
+  drone: "Drone",
 };
 
 export const ICON_OPTIONS = Object.entries(ICON_LABELS).map(([value, label]) => ({ value, label }));

@@ -1,0 +1,41 @@
+// Helpers for the service (/services/<slug>) and area (/areas/<slug>) landing
+// pages, whose content lives in the "local" CMS page (src/content/pages/local.js).
+
+export const cleanSlug = (slug) =>
+  String(slug ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+// The pages of one list that can be shown: a name and a usable web address,
+// first one wins when two share an address.
+export function localPages(list) {
+  const seen = new Set();
+  return (Array.isArray(list) ? list : [])
+    .map((page) => ({ ...page, slug: cleanSlug(page?.slug) }))
+    .filter((page) => {
+      if (!page.slug || !String(page.name ?? "").trim() || seen.has(page.slug)) return false;
+      seen.add(page.slug);
+      return true;
+    });
+}
+
+export const findLocalPage = (list, slug) => localPages(list).find((page) => page.slug === cleanSlug(slug));
+
+export const servicePath = (slug) => `/services/${slug}`;
+export const areaPath = (slug) => `/areas/${slug}`;
+
+// "What you can rent in {area}" → "What you can rent in Mohali".
+export const fillTemplate = (template, vars) =>
+  String(template ?? "").replace(/\{(\w+)\}/g, (match, key) => (vars[key] !== undefined ? vars[key] : match));
+
+// Body text: one paragraph per line, empty lines dropped.
+export const paragraphs = (text) =>
+  String(text ?? "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+// Safe inline JSON-LD (no "</script>" breaking out of the tag).
+export const jsonLdHtml = (data) => ({ __html: JSON.stringify(data).replace(/</g, "\\u003c") });

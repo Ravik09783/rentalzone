@@ -20,9 +20,10 @@ import {
 
 export const defaults = {
   seo: {
-    title: "Event Equipment Rentals in Zirakpur & Chandigarh Tricity",
+    title: "DJ, LED Wall & Sound on Rent in Zirakpur, Mohali, Chandigarh",
     description:
-      "Rent sound systems, projectors, screens, LED TVs, lighting and laptops for weddings, conferences and college events. Delivered and set up across the Chandigarh Tricity since 2008.",
+      "DJ and sound systems, LED walls, projectors, LED TVs, lights, photography, drone shoots and flower decoration for weddings, parties and corporate events in Zirakpur, Mohali, Chandigarh, Panchkula, Kharar and Dera Bassi. Since 2008.",
+    keywords: ["event equipment on rent","event rental Zirakpur","DJ on rent Zirakpur","LED wall on rent Chandigarh","sound system on rent Mohali","event organiser Zirakpur","wedding DJ Mohali","event ka saman kiraye par","shaadi ke liye DJ","LED wall kiraye par","किराये पर डीजे","एलईडी वॉल किराये पर","Rental Zone Zirakpur","Bhardwaj Electricals Zirakpur"],
   },
 
   hero: {

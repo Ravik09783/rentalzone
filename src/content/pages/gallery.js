@@ -17,8 +17,10 @@ const photo = (id, category, caption, size = "1200/800") => ({
 
 export const defaults = {
   seo: {
-    title: "Gallery",
-    description: "Photos of Rental Zone sound, projector, LED and lighting setups at weddings, corporate events, concerts and exhibitions in Zirakpur and the Chandigarh Tricity.",
+    title: "Gallery: Weddings & Event Setups Across the Tricity",
+    description:
+      "Photos of Rental Zone DJ, sound, LED wall, projector and lighting setups at weddings, corporate events, concerts and exhibitions in Zirakpur, Mohali, Chandigarh and Panchkula.",
+    keywords: ["LED wall setup photos","wedding stage lighting","DJ setup wedding","event setup Zirakpur"],
   },
   eyebrow: "Gallery",
   title: "Setups we have **delivered**",

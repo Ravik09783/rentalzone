@@ -1,3 +1,5 @@
+import { LuFlower2 } from "react-icons/lu";
+import { TbDrone } from "react-icons/tb";
 import {
   FiAward,
   FiBattery,
@@ -112,6 +114,8 @@ const ICONS = {
   "outline-lock": LockIcon,
   "outline-shield-check": ShieldCheckIcon,
   "outline-calendar": CalendarIcon,
+  flower: LuFlower2,
+  drone: TbDrone,
 };
 
 export function Icon({ name, className }) {

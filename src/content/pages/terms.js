@@ -6,9 +6,10 @@ import { button, PRIMARY_TEL, text, textarea, link, list, LINES_HELP, seoSection
 
 export const defaults = {
   seo: {
-    title: "Terms & rental agreement",
+    title: "Terms & Rental Agreement",
     description:
       "Booking, deposit, delivery, damage, cancellation and payment terms for renting event equipment from Rental Zone (Bhardwaj Electricals), Zirakpur.",
+    keywords: [],
   },
   eyebrow: "The fine print",
   title: "Terms & rental agreement",

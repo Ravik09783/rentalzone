@@ -42,5 +42,9 @@ export const seoSection = {
     textarea("description", "Description", {
       help: "One or two sentences that Google may show under the title.",
     }),
+    textList("keywords", "Search keywords", {
+      itemLabel: "Keyword",
+      help: "What people type in Google, in English, Hinglish or Hindi. Google mostly ranks on the text on the page, so also use these words in the headings and text.",
+    }),
   ],
 };
