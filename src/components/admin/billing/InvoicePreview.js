@@ -8,6 +8,7 @@ import {
   INVOICE_TERMS,
   PAYMENT_STATUSES,
   QUOTATION_TERMS,
+  cleanItems,
   formatInvoiceDate,
   numberToWords,
   round2,
@@ -26,7 +27,7 @@ const GOLD = "#d4af37";
 const PALE = "#f0f4ff";
 
 function Rows({ items, header, headerText = "#fff" }) {
-  const rows = items.filter((it) => String(it.description).trim() || it.amount !== "");
+  const rows = cleanItems(items);
   return (
     <table className="w-full border-collapse text-[10px] leading-tight">
       <thead>

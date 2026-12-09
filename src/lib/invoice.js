@@ -212,10 +212,18 @@ export const invoiceRowToForm = (row) => ({
   notes: row.notes ?? "",
 });
 
-const cleanItems = (items) =>
-  normaliseItems(items)
-    .filter((it) => String(it.description).trim() || it.amount !== "")
-    .map((it) => ({ ...it, description: String(it.description).trim() }));
+// Drops empty rows and trims descriptions. A described row whose rate was left
+// empty is billed at ₹0 (complimentary items are common), so it never blocks a save.
+export const cleanItems = (items) =>
+  normaliseItems(
+    normaliseItems(items)
+      .filter((it) => String(it.description).trim() || it.amount !== "")
+      .map((it) => {
+        const description = String(it.description).trim();
+        const rateMissing = String(it.rate ?? "").trim() === "";
+        return { ...it, description, rate: description && rateMissing ? "0" : it.rate };
+      })
+  );
 
 export const invoiceFormToRow = (form, { withOptional = true } = {}) => {
   const items = cleanItems(form.items);
@@ -282,12 +290,12 @@ export const validateInvoiceForm = (form) => {
   const items = cleanItems(form.items);
   if (!items.length) errors.items = "Add at least one item.";
   else {
-    // A rate of ₹0 is allowed on purpose (free / complimentary items); qty and
-    // days must be more than zero, and the rate must be filled in.
+    // A rate of ₹0 is allowed on purpose (free / complimentary items), and an
+    // empty rate counts as ₹0 (see cleanItems); qty and days must be more than zero.
     const bad = items.findIndex(
       (it) => !it.description || !(toNumber(it.qty) > 0) || !(toNumber(it.days) > 0) || !(toNumber(it.rate) >= 0)
     );
-    if (bad !== -1) errors.items = `Item ${bad + 1} needs a description, qty, days and rate (the rate can be 0).`;
+    if (bad !== -1) errors.items = `Item ${bad + 1} needs a description, qty and days (an empty rate is billed as ₹0).`;
   }
   const { subtotal, total } = computeTotals(items, form.discount);
   if (toNumber(form.discount) > subtotal) errors.discount = "Discount can't exceed the subtotal.";
