@@ -117,7 +117,7 @@ export const discountFromRow = (row) => {
   if (row.discount !== undefined && row.discount !== null) return toNumber(row.discount) || 0;
   const subtotal = calculateTotal(row.items || []);
   const amount = toNumber(row.amount);
-  if (Number.isNaN(amount) || amount <= 0) return 0;
+  if (Number.isNaN(amount) || amount < 0) return 0;
   const gap = round2(subtotal - amount);
   return gap > 0.5 ? gap : 0;
 };
@@ -282,11 +282,14 @@ export const validateInvoiceForm = (form) => {
   const items = cleanItems(form.items);
   if (!items.length) errors.items = "Add at least one item.";
   else {
-    const bad = items.findIndex((it) => !it.description || it.amount === "" || it.amount <= 0);
-    if (bad !== -1) errors.items = `Item ${bad + 1} needs a description, qty, days and rate.`;
+    // A rate of ₹0 is allowed on purpose (free / complimentary items); qty and
+    // days must be more than zero, and the rate must be filled in.
+    const bad = items.findIndex(
+      (it) => !it.description || !(toNumber(it.qty) > 0) || !(toNumber(it.days) > 0) || !(toNumber(it.rate) >= 0)
+    );
+    if (bad !== -1) errors.items = `Item ${bad + 1} needs a description, qty, days and rate (the rate can be 0).`;
   }
   const { subtotal, total } = computeTotals(items, form.discount);
-  if (items.length && subtotal <= 0) errors.items = "The total must be more than zero.";
   if (toNumber(form.discount) > subtotal) errors.discount = "Discount can't exceed the subtotal.";
   if (form.paymentStatus === "partial") {
     const paid = toNumber(form.amountPaid);
