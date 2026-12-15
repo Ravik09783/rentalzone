@@ -42,7 +42,7 @@ export default function Header({ site }) {
         (scrolled || open) && "shadow-[0_1px_0_rgb(255_255_255/0.08),0_12px_40px_-20px_rgb(0_0_0/0.6)]"
       )}
     >
-      <div className="container-x flex h-16 items-center justify-between gap-6 lg:h-20">
+      <div className="container-x flex h-16 items-center justify-between gap-4 lg:h-20 xl:gap-6">
         <Link href="/" className="flex shrink-0 items-center" onClick={close} aria-label={site.businessName}>
 
           <img src={site.logo} alt={site.logoAlt} className="h-7 w-auto sm:h-8 lg:h-9" />
@@ -54,7 +54,7 @@ export default function Header({ site }) {
               key={i}
               href={item.href}
               className={cn(
-                "relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
+                "relative whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium transition-colors xl:px-3.5 xl:text-sm",
                 isActive(item.href) ? "text-white" : "text-white/65 hover:text-white"
               )}
             >
@@ -62,7 +62,7 @@ export default function Header({ site }) {
               {isActive(item.href) && (
                 <motion.span
                   layoutId="nav-active"
-                  className="absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full bg-brand-500"
+                  className="absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full bg-brand-500 xl:inset-x-3.5"
                   transition={{ type: "spring", stiffness: 400, damping: 32 }}
                 />
               )}
@@ -88,12 +88,14 @@ export default function Header({ site }) {
           )}
           {header.loginLabel && (
             // Plain link: the admin is a separate app shell.
+            // Icon only between lg and xl, where the menu needs the room.
             <a
               href="/admin"
-              className="hidden h-9 items-center gap-1.5 rounded-full border border-white/15 px-3 text-sm font-medium text-white/75 transition hover:border-white/40 hover:text-white lg:inline-flex"
+              aria-label={header.loginLabel}
+              className="hidden h-9 items-center gap-1.5 rounded-full border border-white/15 px-2.5 text-sm font-medium text-white/75 transition hover:border-white/40 hover:text-white lg:inline-flex xl:px-3"
             >
               <LogIn className="size-4" />
-              {header.loginLabel}
+              <span className="hidden xl:inline">{header.loginLabel}</span>
             </a>
           )}
           <button

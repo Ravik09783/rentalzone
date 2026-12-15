@@ -8,6 +8,7 @@
 // In labels, {area} is replaced by an area's name and {name} by the page's name.
 
 import { button, text, textarea, link, list, textList, seoSection, BOLD_HELP, LINES_HELP } from "../helpers";
+import { PROJECTOR_SERVICES } from "./local-projector";
 
 const faq = (question, answer) => ({ question, answer });
 const section = (heading, body) => ({ heading, body });
@@ -110,49 +111,6 @@ const SERVICES = [
       faq(
         "Can I rent just a mic and speaker for a small function?",
         "Yes. Small setups with one or two speakers and a couple of wireless mics are common for kirtans, birthday parties and office events. We deliver and set them up too."
-      ),
-    ],
-  },
-  {
-    slug: "projector-on-rent",
-    name: "Projector & screen",
-    seoTitle: "Projector on Rent in Chandigarh, Mohali & Zirakpur (With Screen)",
-    seoDescription:
-      "Projector on rent in Chandigarh, Mohali, Zirakpur & Panchkula: HD 5000-lumen projector ₹2,000/day, 200-inch screen ₹1,200/day. Call {phone}.",
-    eyebrow: "Projector on rent",
-    title: "Projector and screen on rent in **Chandigarh, Mohali & Zirakpur**",
-    intro:
-      "Bright projectors that stay readable even with the lights on, and big screens up to 200 inches. Delivered, set up, connected to your laptop and tested before your meeting or event starts.",
-    priceNote: "HD projector (5000 lumens) ₹2,000/day · 200-inch screen ₹1,200/day. See Equipment & prices for the full list.",
-    highlights: [
-      "HD projectors up to 5000 lumens",
-      "Screens from 100 to 200 inches and above",
-      "HDMI cables and laptop connection sorted",
-      "Setup and testing before you start",
-      "Single-day, weekly and monthly rentals",
-    ],
-    sections: [
-      section(
-        "When to rent a projector",
-        "**Seminars, trainings and AGMs:** slides that everyone in the hall can read.\n**Schools, colleges and coaching events:** presentations, prize distributions and film screenings.\n**Weddings and family functions:** photo slideshows and pre-wedding films on a big screen.\n**Movie nights and match screenings:** a cinema-size picture for a lawn or a society hall."
-      ),
-      section(
-        "Projector or LED wall?",
-        "A projector and screen is the most economical way to get a big picture indoors, in a hall where the lights can be dimmed. For bright halls, daylight or outdoor stages an LED wall is the better choice. Not sure which you need? Tell us about the venue and we will suggest the right one."
-      ),
-    ],
-    faqs: [
-      faq(
-        "What is the rent of a projector per day?",
-        "Our HD projector with 5000 lumens is ₹2,000 per day and a 200-inch projection screen is ₹1,200 per day. Delivery and setup across the Tricity are included in most bookings; your quote says exactly what is included."
-      ),
-      faq(
-        "Will the projector work with my laptop?",
-        "Yes. We bring HDMI cables and adapters for most laptops and test the connection with you before the event. We can also rent you a laptop if needed."
-      ),
-      faq(
-        "Can I rent a projector for a week or a month?",
-        "Yes. Weekly and monthly rentals are available for offices, trainings and exhibitions, at a better rate than daily rentals."
       ),
     ],
   },
@@ -964,7 +922,8 @@ export const defaults = {
     footerServicesTitle: "Popular rentals",
     footerAreasTitle: "Areas we serve",
   },
-  services: SERVICES.map(withSearchTerms),
+  // Projector and screen rental comes first: it is the main business.
+  services: [...PROJECTOR_SERVICES, ...SERVICES].map(withSearchTerms),
   areas: AREAS.map(withSearchTerms),
 };
 
@@ -1030,6 +989,27 @@ export const schema = {
             textList("highlights", "Key points"),
             sectionsField,
             faqsField,
+            list(
+              "areaPages",
+              "City pages for this service",
+              [
+                text("area", "Area web address", {
+                  help: "The web address of one of the area pages below, e.g. mohali. The page lives at /services/<service>/<this>.",
+                }),
+                text("seoTitle", "Google title"),
+                textarea("seoDescription", "Google description"),
+                textList("keywords", "Search keywords", { itemLabel: "Keyword" }),
+                text("title", "Heading", { help: BOLD_HELP }),
+                textarea("intro", "Introduction"),
+                sectionsField,
+                faqsField,
+              ],
+              {
+                itemLabel: "City page",
+                titleKey: "area",
+                help: "Optional. For your main services only: a page per city (e.g. “Projector on rent in Mohali”), each with its own text.",
+              }
+            ),
           ],
           { itemLabel: "Service page", titleKey: "name" }
         ),
