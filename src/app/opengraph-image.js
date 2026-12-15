@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
 // The preview image shown when a page of the site is shared on WhatsApp,
 // Facebook and the like. Generated once at build time.
 
-export const alt = "Rental Zone: DJ, sound, LED wall and event setup on rent in the Chandigarh Tricity";
+export const alt = "Rental Zone: projector and screen on rent in Chandigarh, Mohali, Zirakpur and Panchkula";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -34,7 +34,7 @@ export default async function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 64, fontWeight: 700, lineHeight: 1.1, letterSpacing: -1 }}>
-            DJ, Sound, LED Wall & Event Setup on Rent
+            Projector & Screen on Rent · Sound · LED Wall · DJ
           </div>
           <div style={{ marginTop: 24, fontSize: 30, color: "#c7cbe0" }}>
             Zirakpur · Mohali · Chandigarh · Panchkula · Kharar · Dera Bassi

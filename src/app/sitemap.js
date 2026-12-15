@@ -1,4 +1,4 @@
-import { areaPath, localPages, servicePath } from "@/components/site/local/utils";
+import { areaPath, localPages, serviceAreaPages, serviceAreaPath, servicePath } from "@/components/site/local/utils";
 import { productItems, productPath } from "@/components/site/products/items";
 import { PAGE_SCHEMAS } from "@/content/schemas";
 import { getPageContent } from "@/lib/content";
@@ -18,6 +18,7 @@ export default async function sitemap() {
   return [
     ...pages,
     ...localPages(local.services).map((p) => entry(servicePath(p.slug), 0.9)),
+    ...localPages(local.services).flatMap((s) => serviceAreaPages(s, local.areas).map((p) => entry(serviceAreaPath(s.slug, p.area), 0.9))),
     ...localPages(local.areas).map((p) => entry(areaPath(p.slug), 0.9)),
     ...productItems(products).map((item) => entry(productPath(item), 0.8)),
   ];

@@ -70,6 +70,36 @@ export const defaults = {
   },
   categories: [
     {
+      name: "Projectors & Screens",
+      tagline: "Bright projectors and big screens for presentations and open-air shows.",
+      icon: "video-camera",
+      gradient: "pink-rose",
+      guide: button("Projector on rent: full guide", "/services/projector-on-rent"),
+      items: [
+        {
+          name: "HD Projector (5000 lumens)",
+          description: "High brightness projector for daytime events",
+          details:
+            "At 5000 lumens this Full HD projector stays bright even with the hall lights on, so it suits seminars, trainings, school functions, wedding slideshows and movie nights.\nPair it with our 200-inch screen for a big picture. We bring HDMI cables and adapters, set it up and connect your laptop before the event starts.",
+          price: "₹2,000/day",
+          image: "",
+          features: ["Full HD resolution", "5000 lumens", "10,000:1 contrast"],
+          popular: true,
+        },
+        {
+          name: 'Projection Screen (200")',
+          slug: "projection-screen-200-inch",
+          description: "Motorized retractable screen for professional presentations",
+          details:
+            "A 200-inch motorized screen (about 14.5 × 8 ft, 16:9) for halls, auditoriums and large conferences, so everyone in the room can read the slides.\nBook it with our HD projector for a complete setup, delivered and installed by our team.",
+          price: "₹1,200/day",
+          image: "",
+          features: ["16:9 aspect ratio", "Fast retraction", "Includes carrying case"],
+          popular: false,
+        },
+      ],
+    },
+    {
       name: "Audio Equipment",
       tagline: "PA systems, microphones and DJ packages for every room size.",
       icon: "headphones",
@@ -143,36 +173,6 @@ export const defaults = {
           price: "₹5,000/day",
           image: "",
           features: ["75-inch 4K QLED", "Quantum dot technology", "120Hz refresh rate"],
-          popular: false,
-        },
-      ],
-    },
-    {
-      name: "Projection Systems",
-      tagline: "Bright projectors and big screens for presentations and open-air shows.",
-      icon: "video-camera",
-      gradient: "pink-rose",
-      guide: button("Projector on rent: full guide", "/services/projector-on-rent"),
-      items: [
-        {
-          name: "HD Projector (5000 lumens)",
-          description: "High brightness projector for daytime events",
-          details:
-            "At 5000 lumens this Full HD projector stays bright even with the hall lights on, so it suits seminars, trainings, school functions, wedding slideshows and movie nights.\nPair it with our 200-inch screen for a big picture. We bring HDMI cables and adapters, set it up and connect your laptop before the event starts.",
-          price: "₹2,000/day",
-          image: "",
-          features: ["Full HD resolution", "5000 lumens", "10,000:1 contrast"],
-          popular: true,
-        },
-        {
-          name: 'Projection Screen (200")',
-          slug: "projection-screen-200-inch",
-          description: "Motorized retractable screen for professional presentations",
-          details:
-            "A 200-inch motorized screen (about 14.5 × 8 ft, 16:9) for halls, auditoriums and large conferences, so everyone in the room can read the slides.\nBook it with our HD projector for a complete setup, delivered and installed by our team.",
-          price: "₹1,200/day",
-          image: "",
-          features: ["16:9 aspect ratio", "Fast retraction", "Includes carrying case"],
           popular: false,
         },
       ],

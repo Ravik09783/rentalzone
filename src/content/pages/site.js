@@ -9,6 +9,7 @@ export const defaults = {
   logoAlt: "Rental Zone logo",
   nav: [
     button("Home", "/"),
+    button("Projector on rent", "/services/projector-on-rent"),
     button("Products", "/products"),
     button("Services", "/services"),
     button("Gallery", "/gallery"),
@@ -38,7 +39,7 @@ export const defaults = {
   footer: {
     title: "BHARDWAJ ELECTRICALS",
     about:
-      "Event equipment on rent across Zirakpur, Chandigarh, Mohali, Panchkula, Kharar and Dera Bassi: DJ and sound, LED walls, projectors, LED TVs, lights, photography, drone shoots and flower decoration for weddings, parties and corporate events.",
+      "Projector and screen on rent across Chandigarh, Mohali, Zirakpur, Panchkula, Kharar and Dera Bassi since 2008, plus sound, DJ, LED walls, LED TVs, lights, photography, drone shoots and flower decoration for meetings, weddings and events.",
     quickLinksTitle: "Quick Links",
     quickLinks: [
       button("Home", "/"),
@@ -82,7 +83,7 @@ export const defaults = {
   },
   topBar: {
     show: true,
-    text: "DJ, LED wall, sound & projector on rent in Zirakpur, Mohali, Chandigarh & Panchkula",
+    text: "Projector & screen on rent in Chandigarh, Mohali, Zirakpur & Panchkula · Sound · LED wall · DJ",
   },
   stickyContact: {
     callLabel: "Call now",

@@ -8,7 +8,18 @@ import DarkHero from "../services/DarkHero";
 import PageCta from "../services/PageCta";
 import FaqCall, { answerWithPhone } from "../FaqCall";
 import Breadcrumbs, { breadcrumbJsonLd } from "./Breadcrumbs";
-import { areaPath, fillTemplate, jsonLdHtml, localPages, paragraphs, phoneText, servicePath } from "./utils";
+import {
+  areaPath,
+  fillTemplate,
+  jsonLdHtml,
+  localPages,
+  paragraphs,
+  phoneText,
+  serviceAreaPages,
+  serviceAreaPath,
+  serviceInAreaHref,
+  servicePath,
+} from "./utils";
 
 // One landing page: a service (kind "service", /services/<slug>) or an area
 // served (kind "area", /areas/<slug>). Built to answer one search, e.g.
@@ -58,14 +69,17 @@ function Chips({ items, icon: ChipIcon, linked = false }) {
   );
 }
 
-export default function LocalPageView({ kind, page, local, site }) {
+// kind: "service", "area", or "service-area" (a service's city page, e.g.
+// projector on rent in Mohali; then `city` is { slug, name } of the area).
+export default function LocalPageView({ kind, page, city, local, site }) {
   const labels = local?.labels ?? {};
   const contact = site?.contact ?? {};
-  const isService = kind === "service";
+  const isCity = kind === "service-area" && Boolean(city);
+  const isService = kind === "service" || isCity;
   const services = localPages(local?.services);
   const areas = localPages(local?.areas);
-  const path = isService ? servicePath(page.slug) : areaPath(page.slug);
-  const vars = { area: page.name, name: page.name, phone: phoneText(contact.primaryPhone) };
+  const path = isCity ? serviceAreaPath(page.slug, city.slug) : isService ? servicePath(page.slug) : areaPath(page.slug);
+  const vars = { area: isCity ? city.name : page.name, name: page.name, phone: phoneText(contact.primaryPhone) };
 
   const highlights = (page.highlights ?? []).filter(Boolean);
   const sections = (page.sections ?? []).filter((s) => s?.heading || s?.body);
@@ -83,7 +97,7 @@ export default function LocalPageView({ kind, page, local, site }) {
     isService
       ? { label: labels.breadcrumbServices || "Services", href: "/services" }
       : { label: labels.breadcrumbAreas || "Areas", href: "/areas" },
-    { label: page.name },
+    ...(isCity ? [{ label: page.name, href: servicePath(page.slug) }, { label: city.name }] : [{ label: page.name }]),
   ];
 
   const toUrl = (href) => new URL(href, SITE_URL).href;
@@ -92,13 +106,15 @@ export default function LocalPageView({ kind, page, local, site }) {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: isService ? page.name : `Event equipment rental in ${page.name}`,
+      name: isCity ? `${page.name} in ${city.name}` : isService ? page.name : `Event equipment rental in ${page.name}`,
       description: fillTemplate(page.seoDescription || page.intro, vars),
       url: new URL(path, SITE_URL).href,
       provider: { "@id": `${SITE_URL}/#business` },
-      areaServed: isService
-        ? areas.map((a) => ({ "@type": "City", name: a.name }))
-        : { "@type": "City", name: page.name },
+      areaServed: isCity
+        ? { "@type": "City", name: city.name }
+        : isService
+          ? areas.map((a) => ({ "@type": "City", name: a.name }))
+          : { "@type": "City", name: page.name },
     },
     faqs.length > 0 && {
       "@context": "https://schema.org",
@@ -121,7 +137,7 @@ export default function LocalPageView({ kind, page, local, site }) {
       <DarkHero
         eyebrow={page.eyebrow}
         title={page.title || page.name}
-        subtitle={page.intro}
+        subtitle={fillTemplate(page.intro, vars)}
         aside={
           highlights.length > 0 && (
             <Reveal delay={0.1}>
@@ -242,7 +258,13 @@ export default function LocalPageView({ kind, page, local, site }) {
               <div>
                 <SectionHeading title={labels.serviceAreasTitle} align="left" />
                 <div className="mt-6">
-                  <Chips items={areas.map((a) => ({ label: `${page.name} in ${a.name}`, href: areaPath(a.slug) }))} icon={MapPin} linked />
+                  <Chips
+                    items={areas
+                      .filter((a) => a.slug !== city?.slug)
+                      .map((a) => ({ label: `${page.name} in ${a.name}`, href: serviceInAreaHref(page, a.slug, local?.areas) }))}
+                    icon={MapPin}
+                    linked
+                  />
                 </div>
               </div>
             )}
@@ -264,7 +286,13 @@ export default function LocalPageView({ kind, page, local, site }) {
                 <SectionHeading title={fillTemplate(labels.areaServicesTitle, vars)} align="left" />
                 <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {services.map((s) => (
-                    <LinkCard key={s.slug} href={servicePath(s.slug)} title={s.name} text={s.intro} label={labels.viewLabel} />
+                    <LinkCard
+                      key={s.slug}
+                      href={serviceAreaPages(s, local?.areas).some((p) => p.area === page.slug) ? serviceAreaPath(s.slug, page.slug) : servicePath(s.slug)}
+                      title={s.name}
+                      text={s.intro}
+                      label={labels.viewLabel}
+                    />
                   ))}
                 </div>
               </div>

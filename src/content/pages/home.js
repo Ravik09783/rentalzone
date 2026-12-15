@@ -20,23 +20,23 @@ import {
 
 export const defaults = {
   seo: {
-    title: "DJ, LED Wall & Sound on Rent in Zirakpur, Mohali, Chandigarh",
+    title: "Projector & Screen on Rent in Chandigarh, Mohali, Zirakpur",
     description:
-      "DJ, sound, LED wall, projector, LED TV, lights, photography and flower decoration on rent in Zirakpur, Mohali, Chandigarh & Panchkula since 2008. Call {phone}.",
-    keywords: ["event equipment on rent","event rental Zirakpur","DJ on rent Zirakpur","LED wall on rent Chandigarh","sound system on rent Mohali","event organiser Zirakpur","wedding DJ Mohali","event ka saman kiraye par","shaadi ke liye DJ","LED wall kiraye par","किराये पर डीजे","एलईडी वॉल किराये पर","Rental Zone Zirakpur","Bhardwaj Electricals Zirakpur"],
+      "Projector & screen on rent in Chandigarh, Mohali, Zirakpur & Panchkula from ₹2,000/day, plus sound, LED wall and DJ. Delivery & setup since 2008. Call {phone}.",
+    keywords: ["projector on rent", "projector on rent in Chandigarh", "projector on rent Mohali", "projector on rent Zirakpur", "projector screen on rent", "projector hire Chandigarh", "projector kiraye par", "प्रोजेक्टर किराये पर", "event equipment on rent","event rental Zirakpur","DJ on rent Zirakpur","LED wall on rent Chandigarh","sound system on rent Mohali","event organiser Zirakpur","wedding DJ Mohali","event ka saman kiraye par","shaadi ke liye DJ","LED wall kiraye par","किराये पर डीजे","एलईडी वॉल किराये पर","Rental Zone Zirakpur","Bhardwaj Electricals Zirakpur"],
   },
 
   hero: {
-    eyebrow: "Event equipment rentals · Zirakpur & Chandigarh Tricity",
-    title: "Pro sound, screens and lights, **delivered and set up.**",
+    eyebrow: "Chandigarh · Mohali · Zirakpur · Panchkula",
+    title: "Projector & screen on rent, **delivered and set up.**",
     subtitle:
-      "Rental Zone by Bhardwaj Electricals has equipped weddings, conferences and college fests across the Tricity since 2008. Tested gear, clear ₹ prices, and a technician you can actually call.",
+      "Projectors and screens are our main business since 2008: HD and 4K projectors, screens up to 300 inches, plus sound, LED walls, DJ and lighting for meetings, seminars, weddings and events across the Tricity.",
     primaryButton: button("Get a free quote", "/contact"),
-    secondaryButton: button("See equipment & prices", "/products"),
+    secondaryButton: button("Projector & screen prices", "/services/projector-on-rent"),
     trust: [
       { value: "Since 2008", label: "Serving the Tricity" },
       { value: "500+", label: "Events delivered" },
-      { value: "4.8 / 5", label: "Average rating" },
+      { value: "4.9 / 5", label: "Google rating" },
       { value: "Same day", label: "Delivery in Tricity" },
     ],
     badges: [
@@ -58,13 +58,27 @@ export const defaults = {
     subtitle:
       "From a single mic for a birthday speech to full sound, projection and lighting for a 500-guest wedding. Prices are per day; longer bookings cost less.",
   },
+  // Photos: add your own in the admin (Home → Equipment categories). Never
+  // link pictures from other websites.
   categories: [
     {
+      name: "Projectors & Screens",
+      image: "",
+      icon: "monitor",
+      badge: "Our speciality",
+      pricing: "From ₹1,200/day",
+      highlights: [
+        "HD and 4K projectors, 3000–10000 lumens",
+        "Screens from 100 to 300 inches",
+        "Smart TVs in 43, 55 and 75 inch",
+        "HDMI, laptop and media player hook-ups",
+      ],
+    },
+    {
       name: "Audio Equipment",
-      image:
-        "https://i0.wp.com/viknick.com/wp-content/uploads/2024/09/Zoom-H2N-Recorder2.jpg?resize=457%2C457&ssl=1",
+      image: "",
       icon: "headphones",
-      badge: "Most booked",
+      badge: "",
       pricing: "From ₹800/day",
       highlights: [
         "PA systems from 500W to 2000W",
@@ -74,22 +88,8 @@ export const defaults = {
       ],
     },
     {
-      name: "Projectors & Displays",
-      image:
-        "https://i0.wp.com/viknick.com/wp-content/uploads/2018/09/Epson-Projector-1-900-x-900.jpg?resize=768%2C768&ssl=1",
-      icon: "monitor",
-      badge: "",
-      pricing: "From ₹1,200/day",
-      highlights: [
-        "Full HD projectors up to 5000 lumens",
-        "Motorised screens up to 200 inches",
-        "Smart TVs in 43, 55 and 75 inch",
-        "HDMI, laptop and media player hook-ups",
-      ],
-    },
-    {
       name: "Microphones & Sound",
-      image: "https://i0.wp.com/viknick.com/wp-content/uploads/2024/06/podcast-mic-1.jpg?fit=859%2C1000&ssl=1",
+      image: "",
       icon: "mic",
       badge: "",
       pricing: "From ₹800/day",
@@ -102,8 +102,7 @@ export const defaults = {
     },
     {
       name: "Laptops & Workstations",
-      image:
-        "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/latitude-notebooks/latitude-14-5450-laptop/mg/notebook-latitude-14-5450t-ir-gallery-12.psd?fmt=png-alpha&pscan=auto&scl=1&wid=4320&hei=2721&qlt=100,1&resMode=sharp2&size=4320,2721&chrss=full&imwidth=5000",
+      image: "",
       icon: "hard-drive",
       badge: "",
       pricing: "Price on request",

@@ -25,6 +25,27 @@ export const findLocalPage = (list, slug) => localPages(list).find((page) => pag
 
 export const servicePath = (slug) => `/services/${slug}`;
 export const areaPath = (slug) => `/areas/${slug}`;
+export const serviceAreaPath = (serviceSlug, areaSlug) => `/services/${serviceSlug}/${areaSlug}`;
+
+// A service's city pages ("Projector on rent in Mohali") whose area page
+// exists, each with that area page attached.
+export function serviceAreaPages(service, areas) {
+  const bySlug = new Map(localPages(areas).map((a) => [a.slug, a]));
+  const seen = new Set();
+  return (Array.isArray(service?.areaPages) ? service.areaPages : [])
+    .map((p) => ({ ...p, area: cleanSlug(p?.area) }))
+    .filter((p) => {
+      if (!p.area || !bySlug.has(p.area) || seen.has(p.area)) return false;
+      seen.add(p.area);
+      return true;
+    })
+    .map((p) => ({ ...p, areaPage: bySlug.get(p.area) }));
+}
+
+// Where "<service> in <area>" links to: the service's own city page when it
+// has one, otherwise the area page.
+export const serviceInAreaHref = (service, areaSlug, areas) =>
+  serviceAreaPages(service, areas).some((p) => p.area === areaSlug) ? serviceAreaPath(service.slug, areaSlug) : areaPath(areaSlug);
 
 // "What you can rent in {area}" → "What you can rent in Mohali".
 export const fillTemplate = (template, vars) =>
