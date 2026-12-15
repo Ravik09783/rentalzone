@@ -44,7 +44,9 @@ export default function LocalBusinessJsonLd({ site, local }) {
   const lines = (contact.addressLines || "").split("\n").map((l) => l.trim()).filter(Boolean);
   const last = lines[lines.length - 1] || "";
   const postalCode = last.match(/\d{6}/)?.[0];
-  const sameAs = Object.values(social).filter(isProfileUrl);
+  // The Google Business Profile link ties the Maps listing to this website.
+  const googleProfile = isProfileUrl(site.google?.profileUrl) ? site.google.profileUrl : "";
+  const sameAs = [...Object.values(social).filter(isProfileUrl), googleProfile].filter(Boolean);
   const hours = openingHours(contact.hours);
   const services = localPages(local?.services);
   const areas = localPages(local?.areas);
@@ -74,6 +76,7 @@ export default function LocalBusinessJsonLd({ site, local }) {
       addressCountry: "IN",
     },
     openingHours: hours.length ? hours : undefined,
+    hasMap: googleProfile || undefined,
     areaServed: (areas.length ? areas.map((a) => a.name) : ["Chandigarh", "Mohali", "Panchkula", "Zirakpur"]).map((name) => ({
       "@type": "City",
       name,

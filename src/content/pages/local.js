@@ -20,7 +20,7 @@ const SERVICES = [
     name: "LED wall",
     seoTitle: "LED Wall on Rent in Chandigarh, Mohali, Zirakpur & Panchkula",
     seoDescription:
-      "Rent an LED video wall for weddings, stage shows, corporate events and exhibitions in Chandigarh, Mohali, Panchkula, Zirakpur, Kharar and Dera Bassi. Built to your size, with setup and operator.",
+      "LED video wall on rent for weddings, stage shows and corporate events in Chandigarh, Mohali, Zirakpur & Panchkula. Any size, with setup. Call {phone}.",
     eyebrow: "LED wall on rent",
     title: "LED wall on rent in **Chandigarh, Mohali & Zirakpur**",
     intro:
@@ -69,9 +69,9 @@ const SERVICES = [
   {
     slug: "sound-system-on-rent",
     name: "Sound system & DJ",
-    seoTitle: "Sound System & DJ on Rent in Zirakpur, Mohali, Chandigarh",
+    seoTitle: "Sound System on Rent in Zirakpur, Mohali & Chandigarh",
     seoDescription:
-      "PA sound systems, wireless mics and DJ setups on rent for weddings, parties, jagrans, seminars and college fests across Chandigarh, Mohali, Panchkula, Zirakpur, Kharar and Dera Bassi.",
+      "PA sound system, speakers and wireless mics on rent in Zirakpur, Mohali, Chandigarh & Panchkula. PA from ₹4,500/day, mics ₹800/day. Call {phone}.",
     eyebrow: "Sound system on rent",
     title: "Sound system & DJ setup on rent in the **Chandigarh Tricity**",
     intro:
@@ -116,9 +116,9 @@ const SERVICES = [
   {
     slug: "projector-on-rent",
     name: "Projector & screen",
-    seoTitle: "Projector & Screen on Rent in Chandigarh, Mohali, Zirakpur",
+    seoTitle: "Projector on Rent in Chandigarh, Mohali & Zirakpur (With Screen)",
     seoDescription:
-      "HD projectors (5000 lumens) and large projection screens on rent for presentations, seminars, weddings and movie nights in Chandigarh, Mohali, Panchkula, Zirakpur, Kharar and Dera Bassi.",
+      "Projector on rent in Chandigarh, Mohali, Zirakpur & Panchkula: HD 5000-lumen projector ₹2,000/day, 200-inch screen ₹1,200/day. Call {phone}.",
     eyebrow: "Projector on rent",
     title: "Projector and screen on rent in **Chandigarh, Mohali & Zirakpur**",
     intro:
@@ -161,7 +161,7 @@ const SERVICES = [
     name: "LED TV",
     seoTitle: "LED TV on Rent in Chandigarh, Mohali & Zirakpur (43–75 inch)",
     seoDescription:
-      "Smart LED TVs from 43 to 75 inches on rent with stands, for exhibitions, offices, weddings and match screenings in Chandigarh, Mohali, Panchkula, Zirakpur, Kharar and Dera Bassi.",
+      "Smart LED TV on rent in Chandigarh, Mohali, Zirakpur & Panchkula: 43 inch ₹1,500, 55 inch ₹2,500, 75 inch ₹5,000 a day, with stand. Call {phone}.",
     eyebrow: "LED TV on rent",
     title: "LED TV on rent in **Chandigarh, Mohali & Zirakpur**",
     intro:
@@ -204,7 +204,7 @@ const SERVICES = [
     name: "Stage & DJ lighting",
     seoTitle: "Stage & DJ Lights on Rent in Chandigarh, Mohali, Zirakpur",
     seoDescription:
-      "Moving heads, LED par lights, fog machines and truss on rent for weddings, sangeet, stage shows and DJ nights in Chandigarh, Mohali, Panchkula, Zirakpur, Kharar and Dera Bassi.",
+      "Moving heads, par lights, fog machines and truss on rent for weddings, sangeet and DJ nights in Chandigarh, Mohali, Zirakpur & Panchkula. Call {phone}.",
     eyebrow: "Stage lighting on rent",
     title: "Stage and DJ lights on rent in the **Chandigarh Tricity**",
     intro:
@@ -241,9 +241,9 @@ const SERVICES = [
   {
     slug: "event-setup",
     name: "Complete event setup",
-    seoTitle: "Event Organiser in Chandigarh Tricity: DJ, LED Wall, Decor & Photography",
+    seoTitle: "Event Organiser in Zirakpur, Mohali & Chandigarh: DJ, LED Wall, Decor",
     seoDescription:
-      "One team for your event's DJ and sound, LED wall, lights, flower decoration, photography and drone shoot in Chandigarh, Mohali, Panchkula, Zirakpur, Kharar and Dera Bassi.",
+      "One team for DJ, sound, LED wall, lights, flower decoration, photography and drone shoot at your event in Zirakpur, Mohali & Chandigarh. Call {phone}.",
     eyebrow: "Complete event setup",
     title: "Organising an event? We set up **everything on the stage**",
     intro:
@@ -280,9 +280,9 @@ const SERVICES = [
   {
     slug: "dj-service",
     name: "DJ",
-    seoTitle: "DJ for Wedding & Party in Zirakpur, Mohali, Chandigarh",
+    seoTitle: "DJ in Zirakpur, Mohali & Chandigarh for Weddings & Parties",
     seoDescription:
-      "Book a DJ with complete setup for weddings, sangeet, birthday parties and DJ nights in Zirakpur, Mohali, Chandigarh, Panchkula, Kharar and Dera Bassi: speakers, bass, console, lights and fog.",
+      "Book a DJ with sound, bass, lights and fog for weddings, sangeet and parties in Zirakpur, Mohali, Chandigarh & Panchkula. From ₹3,000/day. Call {phone}.",
     eyebrow: "DJ for weddings and parties",
     title: "DJ for weddings and parties in the **Chandigarh Tricity**",
     intro:
@@ -325,7 +325,7 @@ const SERVICES = [
     name: "Photography & videography",
     seoTitle: "Photographer & Videographer in Zirakpur, Mohali, Chandigarh",
     seoDescription:
-      "Wedding, event and party photography and videography in Zirakpur, Mohali, Chandigarh, Panchkula, Kharar and Dera Bassi: candid photos, traditional coverage, highlight videos and drone shots.",
+      "Wedding and event photography, videos, highlight films and drone shots in Zirakpur, Mohali, Chandigarh & Panchkula. Call {phone} for a quote.",
     eyebrow: "Photography and videography",
     title: "Photographer and videographer for **weddings and events**",
     intro:
@@ -362,9 +362,9 @@ const SERVICES = [
   {
     slug: "drone-shoot",
     name: "Drone shoot",
-    seoTitle: "Drone Shoot for Wedding & Events in Mohali, Zirakpur, Chandigarh",
+    seoTitle: "Drone Shoot in Mohali, Zirakpur & Chandigarh for Weddings",
     seoDescription:
-      "Drone photography and video for weddings, events, properties and launches in Mohali, Zirakpur, Chandigarh, Panchkula, Kharar and Dera Bassi, flown by our operator with airspace checked in advance.",
+      "Drone photography and video for weddings, events and properties in Mohali, Zirakpur, Chandigarh & Panchkula. Airspace checked first. Call {phone}.",
     eyebrow: "Drone shoot",
     title: "Drone shoot for **weddings and events**",
     intro:
@@ -401,9 +401,9 @@ const SERVICES = [
   {
     slug: "camera-on-rent",
     name: "Camera",
-    seoTitle: "Camera on Rent in Chandigarh, Mohali, Zirakpur: Video & DSLR",
+    seoTitle: "Camera on Rent in Chandigarh, Mohali & Zirakpur",
     seoDescription:
-      "Video cameras and DSLR cameras on rent, with or without a cameraman, for events, live feed to LED walls and live streaming in Chandigarh, Mohali, Panchkula, Zirakpur, Kharar and Dera Bassi.",
+      "Video and DSLR cameras on rent, with or without a cameraman, plus live feed and live streaming in Chandigarh, Mohali & Zirakpur. Call {phone}.",
     eyebrow: "Camera on rent",
     title: "Camera on rent in **Chandigarh, Mohali & Zirakpur**",
     intro:
@@ -440,9 +440,9 @@ const SERVICES = [
   {
     slug: "flower-decoration",
     name: "Flower decoration",
-    seoTitle: "Flower Decoration in Zirakpur, Mohali, Chandigarh: Stage, Mandap, Car",
+    seoTitle: "Flower Decoration in Zirakpur, Mohali & Chandigarh",
     seoDescription:
-      "Fresh and artificial flower decoration for wedding stages, mandaps, entrances, cars, homes and parties in Zirakpur, Mohali, Chandigarh, Panchkula, Kharar and Dera Bassi.",
+      "Fresh and artificial flower decoration for wedding stages, mandaps, entrances, cars and homes in Zirakpur, Mohali & Chandigarh. Call {phone}.",
     eyebrow: "Flower decoration",
     title: "Flower decoration for **weddings and functions**",
     intro:
@@ -484,9 +484,9 @@ const AREAS = [
   {
     slug: "zirakpur",
     name: "Zirakpur",
-    seoTitle: "Event Equipment on Rent in Zirakpur: LED Wall, Sound, Projector",
+    seoTitle: "DJ, LED Wall, Sound & Projector on Rent in Zirakpur",
     seoDescription:
-      "Rental Zone is based in Zirakpur (Bhabat Road). Rent LED walls, sound systems, DJ setups, projectors and LED TVs for weddings, parties and corporate events, with quick delivery and setup.",
+      "DJ, sound system, LED wall, projector and LED TV on rent in Zirakpur from our Bhabat Road shop. Quick delivery and setup. Call {phone}.",
     eyebrow: "Rentals in Zirakpur",
     title: "Event equipment on rent in **Zirakpur**",
     intro:
@@ -529,9 +529,9 @@ const AREAS = [
   {
     slug: "mohali",
     name: "Mohali",
-    seoTitle: "LED Wall, Sound System & Projector on Rent in Mohali",
+    seoTitle: "DJ, LED Wall, Sound & Projector on Rent in Mohali",
     seoDescription:
-      "Rent LED walls, sound systems, DJ setups, projectors and LED TVs in Mohali for weddings, corporate events and seminars. Delivery and setup across all phases and sectors, Aerocity and IT City.",
+      "DJ, sound system, LED wall, projector and LED TV on rent in Mohali: all phases and sectors, Aerocity and IT City. Delivery and setup. Call {phone}.",
     eyebrow: "Rentals in Mohali",
     title: "LED wall, sound and projector on rent in **Mohali**",
     intro:
@@ -572,9 +572,9 @@ const AREAS = [
   {
     slug: "chandigarh",
     name: "Chandigarh",
-    seoTitle: "Event Equipment on Rent in Chandigarh: LED Wall, Sound, Projector",
+    seoTitle: "DJ, LED Wall, Sound & Projector on Rent in Chandigarh",
     seoDescription:
-      "LED walls, sound systems, DJ setups, projectors, LED TVs and stage lights on rent in Chandigarh for weddings, conferences, college events and parties. Delivery and setup in every sector.",
+      "DJ, sound system, LED wall, projector, LED TV and lights on rent in every sector of Chandigarh, with delivery and setup. Call {phone}.",
     eyebrow: "Rentals in Chandigarh",
     title: "Event equipment on rent in **Chandigarh**",
     intro:
@@ -613,9 +613,9 @@ const AREAS = [
   {
     slug: "panchkula",
     name: "Panchkula",
-    seoTitle: "LED Wall, Sound System & Projector on Rent in Panchkula",
+    seoTitle: "DJ, LED Wall, Sound & Projector on Rent in Panchkula",
     seoDescription:
-      "Rent LED walls, sound and DJ systems, projectors, LED TVs and stage lights in Panchkula for weddings, jagrans, corporate events and parties. Delivery and setup across all sectors.",
+      "DJ, sound for jagrans, LED wall, projector and LED TV on rent across Panchkula and MDC, with delivery and setup. Call {phone}.",
     eyebrow: "Rentals in Panchkula",
     title: "LED wall, sound and projector on rent in **Panchkula**",
     intro:
@@ -652,9 +652,9 @@ const AREAS = [
   {
     slug: "dera-bassi",
     name: "Dera Bassi",
-    seoTitle: "Event Equipment on Rent in Dera Bassi: LED Wall, Sound, DJ",
+    seoTitle: "DJ, LED Wall & Sound System on Rent in Dera Bassi",
     seoDescription:
-      "LED walls, sound systems, DJ setups, projectors and LED TVs on rent in Dera Bassi and Lalru for weddings, factory events and functions. Delivered and set up from our Zirakpur shop.",
+      "DJ, sound system, LED wall, projector and LED TV on rent in Dera Bassi and Lalru, delivered from our Zirakpur shop. Call {phone}.",
     eyebrow: "Rentals in Dera Bassi",
     title: "Event equipment on rent in **Dera Bassi**",
     intro:
@@ -692,9 +692,9 @@ const AREAS = [
   {
     slug: "kharar",
     name: "Kharar",
-    seoTitle: "Event Equipment on Rent in Kharar: LED Wall, Sound, Projector",
+    seoTitle: "DJ, LED Wall, Sound & Projector on Rent in Kharar",
     seoDescription:
-      "Rent LED walls, sound and DJ systems, projectors and LED TVs in Kharar, Sunny Enclave and Landran Road for weddings, college events and functions. Delivery and setup included in your quote.",
+      "DJ, sound system, LED wall, projector and LED TV on rent in Kharar, Sunny Enclave and Landran Road, with delivery and setup. Call {phone}.",
     eyebrow: "Rentals in Kharar",
     title: "Event equipment on rent in **Kharar**",
     intro:
@@ -859,17 +859,76 @@ const SEARCH_TERMS = {
   },
 };
 
+// Questions Google shows under "People also ask" for these searches, answered
+// on the page itself.
+const PEOPLE_ALSO_ASK = {
+  "projector-on-rent": [
+    faq(
+      "Is it cheaper to rent or buy a projector?",
+      "For a few events a year renting is far cheaper: you get a bright, serviced projector, screen, cables and setup for a day's rent, instead of buying a 5000-lumen projector that costs many times more and then needs maintenance."
+    ),
+    faq(
+      "Which projector is best for a hall with the lights on?",
+      "Brightness matters most. In a hall with the lights on use 5000 lumens or more; for daylight or open lawns an LED wall works better. Tell us the venue and we will suggest the right one. Call {phone}."
+    ),
+    faq(
+      "Do you rent projectors for a birthday party or movie night at home?",
+      "Yes. A projector with a screen and speakers makes a great movie or match night at home or on a terrace. We deliver, set it up and collect it the next day."
+    ),
+  ],
+  "led-wall-on-rent": [
+    faq(
+      "What do P3, P4 and P5 mean for an LED wall?",
+      "The number is the pixel pitch: the gap between the LEDs in millimetres. A smaller pitch looks sharper up close and suits indoor stages; a larger pitch suits big stages watched from further away. We suggest the right one for your venue."
+    ),
+    faq(
+      "LED wall or projector: which is better for a wedding?",
+      "An LED wall stays bright and sharp even with stage lights and in daylight, so it suits wedding stages and lawns. A projector costs less and works well indoors when the lights can be dimmed."
+    ),
+  ],
+  "sound-system-on-rent": [
+    faq(
+      "How much sound do I need for 100, 300 or 500 guests?",
+      "Roughly: a 500–1000 W system for up to about 150 guests indoors, around 2000 W with a subwoofer for 300 guests, and a bigger line-up for 500 or more or for open lawns. Tell us the venue and we will size it."
+    ),
+    faq(
+      "Do you give sound system on rent for jagran and kirtan?",
+      "Yes. Clear sound for jagrans, kirtans, satsangs and paths, with mics for the singers and a technician through the night if needed. Call {phone}."
+    ),
+  ],
+  "dj-service": [
+    faq(
+      "Do you bring a DJ for a birthday party at home?",
+      "Yes. For home and terrace parties we bring a compact DJ setup with speakers and lights that fits the space, and a DJ who plays your music."
+    ),
+    faq(
+      "Can I book a DJ in Zirakpur or Mohali at short notice?",
+      "Often, yes, depending on the date. Call or WhatsApp {phone} as early as you can and we will confirm right away."
+    ),
+  ],
+  "led-tv-on-rent": [
+    faq(
+      "Can I rent a big TV for a cricket match screening?",
+      "Yes. A 55 or 75-inch TV on a stand is popular for match screenings at home, in offices and in society halls. Add speakers for stadium-like sound."
+    ),
+  ],
+};
+
 const withSearchTerms = (page) => {
   const extra = SEARCH_TERMS[page.slug];
-  if (!extra) return page;
-  return { ...page, keywords: extra.keywords, faqs: [extra.faq, ...page.faqs] };
+  const asked = PEOPLE_ALSO_ASK[page.slug] ?? [];
+  return {
+    ...page,
+    keywords: extra?.keywords ?? page.keywords,
+    faqs: [extra?.faq, ...page.faqs, ...asked].filter(Boolean),
+  };
 };
 
 export const defaults = {
   seo: {
     title: "Areas We Serve: Event Equipment on Rent Across the Tricity",
     description:
-      "DJ, sound, LED walls, projectors, LED TVs, lights, photography, drone shoots and flower decoration in Chandigarh, Mohali, Panchkula, Zirakpur, Kharar and Dera Bassi, delivered and set up by Rental Zone.",
+      "DJ, sound, LED wall, projector, LED TV, lights, photography and decoration in Chandigarh, Mohali, Panchkula, Zirakpur, Kharar & Dera Bassi. Call {phone}.",
     keywords: ["event rental Chandigarh","event rental Mohali","event rental Panchkula","event rental Zirakpur","event rental Kharar","event rental Dera Bassi","Tricity event equipment"],
   },
   hub: {

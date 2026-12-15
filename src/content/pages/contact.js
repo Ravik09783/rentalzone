@@ -10,7 +10,7 @@ export const defaults = {
   seo: {
     title: "Contact Rental Zone, Zirakpur: Call or WhatsApp for a Quote",
     description:
-      "Call or WhatsApp Rental Zone on Bhabat Road, Zirakpur for DJ, sound, LED wall, projector, lighting, photography and decoration on rent across the Chandigarh Tricity. Same-day quotes.",
+      "Call or WhatsApp {phone} for DJ, sound, LED wall, projector, lights, photography and decoration on rent. Shop on Bhabat Road, Zirakpur. Same-day quotes.",
     keywords: ["Rental Zone contact number","event rental near me","DJ near me Zirakpur","LED wall near me","Bhabat Road Zirakpur"],
   },
   eyebrow: "Contact",

@@ -2,6 +2,7 @@ import { ChevronDown, Clock, Mail, MapPin, Navigation, Phone } from "lucide-reac
 import { FaFacebookF, FaFacebookMessenger, FaInstagram, FaLinkedinIn, FaWhatsapp, FaXTwitter } from "react-icons/fa6";
 import { Button, Card, IconBox, Reveal, Section, SectionHeading, toTel, toWhatsApp } from "@/components/ui";
 import { RichText } from "./RichText";
+import FaqCall from "./FaqCall";
 import ContactForm from "./contact/ContactForm";
 import LazyMap from "./contact/LazyMap";
 
@@ -211,7 +212,8 @@ export default function ContactView({ content, site }) {
                   {item.question}
                   <ChevronDown className="size-5 shrink-0 text-ink-400 transition-transform duration-300 group-open:rotate-180" aria-hidden="true" />
                 </summary>
-                {item.answer && <p className="pb-5 text-base leading-relaxed text-ink-600">{item.answer}</p>}
+                {item.answer && <p className="pb-4 text-base leading-relaxed text-ink-600">{item.answer}</p>}
+                <FaqCall contact={contact} className="pb-5" />
               </details>
             ))}
           </div>

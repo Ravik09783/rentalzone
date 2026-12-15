@@ -2,6 +2,7 @@
 
 import { Component, useEffect, useState } from "react";
 import Header from "@/components/site/Header";
+import TopBar from "@/components/site/TopBar";
 import Footer from "@/components/site/Footer";
 import FloatingContact from "@/components/site/FloatingContact";
 import QuoteProvider from "@/components/site/quote/QuoteProvider";
@@ -78,6 +79,7 @@ export default function PreviewFrame({ slug, initialSite, initialContent }) {
     <QuoteProvider>
       <div className="flex min-h-screen flex-col bg-ink-950 pb-16 pt-6 md:pb-0 [&_header]:top-6!">
         <Boundary name="header" resetKey={version}>
+          <TopBar site={site} />
           <Header site={site} />
         </Boundary>
         <main className="flex-1 bg-white">

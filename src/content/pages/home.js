@@ -22,7 +22,7 @@ export const defaults = {
   seo: {
     title: "DJ, LED Wall & Sound on Rent in Zirakpur, Mohali, Chandigarh",
     description:
-      "DJ and sound systems, LED walls, projectors, LED TVs, lights, photography, drone shoots and flower decoration for weddings, parties and corporate events in Zirakpur, Mohali, Chandigarh, Panchkula, Kharar and Dera Bassi. Since 2008.",
+      "DJ, sound, LED wall, projector, LED TV, lights, photography and flower decoration on rent in Zirakpur, Mohali, Chandigarh & Panchkula since 2008. Call {phone}.",
     keywords: ["event equipment on rent","event rental Zirakpur","DJ on rent Zirakpur","LED wall on rent Chandigarh","sound system on rent Mohali","event organiser Zirakpur","wedding DJ Mohali","event ka saman kiraye par","shaadi ke liye DJ","LED wall kiraye par","किराये पर डीजे","एलईडी वॉल किराये पर","Rental Zone Zirakpur","Bhardwaj Electricals Zirakpur"],
   },
 

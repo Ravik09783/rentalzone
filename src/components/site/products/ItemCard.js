@@ -1,6 +1,7 @@
 "use client";
 
-import { Check, Plus, ShoppingBag } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check, Plus, ShoppingBag } from "lucide-react";
 import { Badge, Button, Card } from "@/components/ui";
 import { useQuote } from "@/components/site/quote/QuoteProvider";
 import { quoteItemId, splitPrice } from "@/components/site/quote/price";
@@ -9,7 +10,7 @@ import Stepper from "@/components/site/quote/Stepper";
 
 // One piece of equipment: photo (or tinted tile), details, price and the
 // "add to quote" control, which turns into a quantity stepper once added.
-export default function ItemCard({ item, category, labels, rentButton }) {
+export default function ItemCard({ item, category, labels, rentButton, href, detailsLabel }) {
   const { items, add, update, remove, open } = useQuote();
   const id = quoteItemId(category.name, item.name);
   const inQuote = items.find((it) => it.id === id);
@@ -46,8 +47,22 @@ export default function ItemCard({ item, category, labels, rentButton }) {
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-lg leading-snug">{item.name}</h3>
+        <h3 className="text-lg leading-snug">
+          {href ? (
+            <Link href={href} className="transition hover:text-brand-700">
+              {item.name}
+            </Link>
+          ) : (
+            item.name
+          )}
+        </h3>
         {item.description && <p className="mt-1.5 text-sm leading-relaxed text-ink-500">{item.description}</p>}
+        {href && detailsLabel && (
+          <Link href={href} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700">
+            {detailsLabel}
+            <ArrowRight className="size-3.5" />
+          </Link>
+        )}
 
         {item.features?.length > 0 && (
           <div className="mt-4">

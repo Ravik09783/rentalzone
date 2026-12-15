@@ -1,4 +1,5 @@
 import Header from "@/components/site/Header";
+import TopBar from "@/components/site/TopBar";
 import Footer from "@/components/site/Footer";
 import FloatingContact from "@/components/site/FloatingContact";
 import AdminEditButton from "@/components/site/AdminEditButton";
@@ -34,6 +35,7 @@ export default async function SiteLayout({ children }) {
     <QuoteProvider site={site} labels={products.quote}>
       {/* pb-16 leaves room for the mobile contact bar. */}
       <div className="flex min-h-screen flex-col bg-ink-950 pb-16 md:pb-0">
+        <TopBar site={site} />
         <Header site={site} />
         <main className="flex-1 bg-white">{children}</main>
         <Footer site={site} local={local} />

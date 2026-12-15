@@ -9,6 +9,7 @@ import { useQuote } from "@/components/site/quote/QuoteProvider";
 import { parsePrice } from "@/components/site/quote/price";
 import { cn } from "@/lib/cn";
 import ItemCard from "./ItemCard";
+import { productPath, productSlug } from "./items";
 
 const slug = (s) =>
   String(s ?? "")
@@ -152,7 +153,14 @@ export default function Catalogue({ content, site }) {
               <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {items.map((item, i) => (
                   <Reveal key={`${id}-${slug(item.name)}`} as="li" delay={Math.min(i, 5) * 0.06} className="h-full">
-                    <ItemCard item={item} category={category} labels={content} rentButton={content.rentButton} />
+                    <ItemCard
+                      item={item}
+                      category={category}
+                      labels={content}
+                      rentButton={content.rentButton}
+                      href={productSlug(item) ? productPath(item) : ""}
+                      detailsLabel={content.itemPage?.detailsLabel}
+                    />
                   </Reveal>
                 ))}
               </ul>

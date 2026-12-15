@@ -22,7 +22,7 @@ export default function HomeView({ content, site }) {
       <WhyChooseUs content={why} />
       <Testimonials title={why.testimonialsTitle} subtitle={why.testimonialsSubtitle} testimonials={why.testimonials} />
       <StatsBand eyebrow={why.statsEyebrow} title={why.statsTitle} stats={why.stats} />
-      <Faq content={content.faq} />
+      <Faq content={content.faq} contact={site?.contact} />
       <FinalCta content={content.finalCta ?? {}} whatsappNumber={site?.contact?.whatsapp} />
     </>
   );

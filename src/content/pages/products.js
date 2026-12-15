@@ -23,9 +23,9 @@ import {
 
 export const defaults = {
   seo: {
-    title: "Equipment on Rent with Prices: Sound, Projector, LED TV, DJ",
+    title: "Equipment on Rent with Prices: Projector, Sound, LED TV, DJ",
     description:
-      "Per-day prices for PA systems, wireless mics, DJ packages, smart TVs, projectors and screens on rent in Zirakpur, Mohali, Chandigarh and Panchkula. Add items to a quote list and send it in one go.",
+      "Per-day rent: projector ₹2,000, 200-inch screen ₹1,200, PA system ₹4,500, LED TV from ₹1,500. Delivered in Chandigarh, Mohali, Zirakpur. Call {phone}.",
     keywords: ["sound system rent price","projector on rent price","LED TV on rent","DJ package price","mic on rent","speaker kiraye par","projector kiraye par","TV kiraye par","साउंड सिस्टम किराये पर"],
   },
   hero: {
@@ -74,10 +74,13 @@ export const defaults = {
       tagline: "PA systems, microphones and DJ packages for every room size.",
       icon: "headphones",
       gradient: "purple-indigo",
+      guide: button("Sound system on rent: full guide", "/services/sound-system-on-rent"),
       items: [
         {
           name: "PA System (1000W)",
           description: "Complete setup with mixer, speakers, and cables for medium-sized events",
+          details:
+            "A complete sound setup for seminars, kirtans, birthday parties, office events and small functions. For lawns and big halls we add more speakers and a subwoofer.\nThe set comes with speakers on stands, an amplifier with Bluetooth so you can play music from your phone, wireless mics and every cable. Our team sets it up and checks the sound before your guests arrive.",
           price: "₹4,500/day",
           image: "",
           features: ["2x 100W Speakers", "200W Amplifier with Bluetooth", "2 Wireless mic"],
@@ -86,6 +89,8 @@ export const defaults = {
         {
           name: "Wireless Microphone Set",
           description: "Professional UHF wireless system with handheld and lapel mics",
+          details:
+            "Wireless UHF mics with a handheld and a collar (lapel) mic, for speeches, anchoring, kirtans, presentations and stage shows.\nThey work with our PA systems or the venue's own sound system: tell us which and we bring the right cable. Batteries are fresh and the mics are cleaned before every event.",
           price: "₹800/day",
           image: "",
           features: ["Wireless Hand Mic", "100m range", "Lapel Mic"],
@@ -94,6 +99,8 @@ export const defaults = {
         {
           name: "DJ Equipment Package",
           description: "Complete DJ setup with controller, speakers, and lighting",
+          details:
+            "A ready DJ setup for birthday parties, farewells, sangeet and DJ nights: mixer, two 1000 W speakers and party lights. Add moving heads, fog or a subwoofer for a bigger dance floor.\nWant someone to play the music too? Book our DJ service and the DJ comes along with the setup.",
           price: "₹3,000/day",
           image: "",
           features: ["Mixer", "2x 1000W speakers", "Basic lighting"],
@@ -106,10 +113,13 @@ export const defaults = {
       tagline: "Smart TVs from 43 to 75 inches, delivered with stands and cables.",
       icon: "monitor",
       gradient: "blue-cyan",
+      guide: button("LED TV on rent: full guide", "/services/led-tv-on-rent"),
       items: [
         {
           name: "Smart TV (43 inches)",
           description: "Full HD smart TV perfect for small gatherings",
+          details:
+            "A 43-inch Full HD smart TV on a floor stand, ideal for exhibition stalls, reception desks, small meeting rooms and photo slideshows. It plays from USB, a laptop (HDMI) or your phone.\nDelivered, set up and tested by our team, and collected after the event.",
           price: "₹1,500/day",
           image: "",
           features: ["Full HD resolution", "Built-in WiFi", "Multiple HDMI ports"],
@@ -118,6 +128,8 @@ export const defaults = {
         {
           name: "Smart TV (55 inches)",
           description: "4K UHD smart TV ideal for medium-sized rooms",
+          details:
+            "A 55-inch 4K smart TV for meeting rooms, showrooms, exhibition stalls and cricket match screenings at home or in a society hall. Slides and spreadsheets stay readable from across the room.\nIt comes on a floor stand with HDMI and power cables, set up where you want it.",
           price: "₹2,500/day",
           image: "",
           features: ["4K Ultra HD", "HDR10 support", "Premium sound system"],
@@ -126,6 +138,8 @@ export const defaults = {
         {
           name: "Smart TV (75 inches)",
           description: "Massive 4K QLED TV for large venues",
+          details:
+            "Our biggest TV: a 75-inch 4K QLED for large halls, stage sides, launches and showrooms, where a projector would look washed out in bright light.\nDelivered with a floor stand and set up by our team. A refundable security deposit may apply; the amount is written in your quote.",
           price: "₹5,000/day",
           image: "",
           features: ["75-inch 4K QLED", "Quantum dot technology", "120Hz refresh rate"],
@@ -138,10 +152,13 @@ export const defaults = {
       tagline: "Bright projectors and big screens for presentations and open-air shows.",
       icon: "video-camera",
       gradient: "pink-rose",
+      guide: button("Projector on rent: full guide", "/services/projector-on-rent"),
       items: [
         {
           name: "HD Projector (5000 lumens)",
           description: "High brightness projector for daytime events",
+          details:
+            "At 5000 lumens this Full HD projector stays bright even with the hall lights on, so it suits seminars, trainings, school functions, wedding slideshows and movie nights.\nPair it with our 200-inch screen for a big picture. We bring HDMI cables and adapters, set it up and connect your laptop before the event starts.",
           price: "₹2,000/day",
           image: "",
           features: ["Full HD resolution", "5000 lumens", "10,000:1 contrast"],
@@ -149,7 +166,10 @@ export const defaults = {
         },
         {
           name: 'Projection Screen (200")',
+          slug: "projection-screen-200-inch",
           description: "Motorized retractable screen for professional presentations",
+          details:
+            "A 200-inch motorized screen (about 14.5 × 8 ft, 16:9) for halls, auditoriums and large conferences, so everyone in the room can read the slides.\nBook it with our HD projector for a complete setup, delivered and installed by our team.",
           price: "₹1,200/day",
           image: "",
           features: ["16:9 aspect ratio", "Fast retraction", "Includes carrying case"],
@@ -163,6 +183,50 @@ export const defaults = {
   addToQuoteLabel: "Add to quote",
   inQuoteLabel: "In your quote",
   rentButton: button("Rent now", "/contact"),
+  // Every item also has its own page (/products/<slug>), built to rank for
+  // searches like "projector on rent in Chandigarh". {name}, {price},
+  // {description}, {category} and {phone} are filled in per item.
+  itemPage: {
+    breadcrumbLabel: "Equipment & prices",
+    detailsLabel: "View details",
+    seoTitle: "{name} on Rent in Chandigarh, Mohali, Zirakpur",
+    seoDescription: "Rent {name} at {price} in Chandigarh, Mohali, Zirakpur & Panchkula. {description}. Delivery and setup. Call {phone}.",
+    title: "{name} on rent in **Chandigarh, Mohali & Zirakpur**",
+    callLabel: "Call {phone}",
+    whatsappLabel: "WhatsApp for availability",
+    whatsappMessage: "Hi, I'd like to rent {name}. Event date: , venue: ",
+    priceNote: "Per-day rent. Weekly and monthly rentals cost less per day.",
+    stepsTitle: "How renting works",
+    steps: [
+      "Call or WhatsApp us with the date, venue and quantity.",
+      "We confirm availability and send a clear quote, usually within the hour.",
+      "We deliver, set up and test it at your venue, and pick it up after the event.",
+    ],
+    deliveryTitle: "Delivered across the Tricity",
+    deliveryText:
+      "Delivery and setup are included in Zirakpur, Chandigarh, Mohali and Panchkula unless your quote says otherwise. Kharar, Dera Bassi and other towns are quoted separately.",
+    relatedTitle: "More {category} on rent",
+    faqTitle: "Questions about renting {name}",
+    faqs: [
+      {
+        question: "What is the rent of {name} per day?",
+        answer: "{name} is {price}. Weekly and monthly rentals cost less per day. Call or WhatsApp {phone} for an exact quote.",
+      },
+      {
+        question: "{name} kiraye par kitne ka milega?",
+        answer: "{name} ka rent {price} hai. Zyada din ke liye per day rate kam ho jata hai. Call ya WhatsApp karein: {phone}.",
+      },
+      {
+        question: "Do you deliver {name} in Chandigarh, Mohali and Panchkula?",
+        answer:
+          "Yes. We deliver from our Zirakpur shop and set it up at your venue in Chandigarh, Mohali, Panchkula and Zirakpur. Kharar, Dera Bassi and nearby towns are quoted separately.",
+      },
+      {
+        question: "Can I rent {name} for just one day?",
+        answer: "Yes. Most rentals are for a single day or event, and weekly and monthly rentals are available too.",
+      },
+    ],
+  },
   quote: {
     buttonLabel: "Quote list",
     title: "Your quote list",
@@ -220,7 +284,14 @@ export const defaults = {
 
 const itemFields = [
   text("name", "Name"),
+  text("slug", "Web address of its own page", {
+    help: "Optional. Every item gets its own page at /products/<this>, made from the name when empty. Set it once: changing it changes the link Google knows.",
+  }),
   textarea("description", "Description"),
+  textarea("details", "More about it (its own page)", {
+    help: "Optional. Extra paragraphs for the item's own page: what it suits, sizes, specs. Each line is a paragraph.",
+    rows: 5,
+  }),
   text("price", "Price", { help: "For example: ₹1,500/day. Written exactly like this, the site can add up an estimate in the quote list." }),
   image("image", "Photo", { help: "Optional. Without a photo the item shows a tile with the category icon." }),
   textList("features", "What's included", { itemLabel: "Feature" }),
@@ -291,6 +362,7 @@ export const schema = {
             text("tagline", "One-line description"),
             icon(),
             gradient("gradient", "Tint colour (tiles of items without a photo)"),
+            link("guide", "Guide page link", { help: "Optional. Shown on each item's own page, e.g. /services/projector-on-rent." }),
             list("items", "Equipment", itemFields, { itemLabel: "Item", titleKey: "name" }),
           ],
           { itemLabel: "Category", titleKey: "name" }
@@ -300,6 +372,34 @@ export const schema = {
         text("addToQuoteLabel", "“Add to quote” button"),
         text("inQuoteLabel", "Text once an item is in the quote list"),
         link("rentButton", "Second button on every item"),
+      ],
+    },
+    {
+      title: "Each item's own page",
+      key: "itemPage",
+      collapsed: true,
+      description:
+        "Every item has its own page at /products/<web address>, made to show up on Google for searches like “projector on rent in Chandigarh”. In these texts {name}, {price}, {description}, {category} and {phone} are filled in for each item.",
+      fields: [
+        text("breadcrumbLabel", "Breadcrumb: catalogue"),
+        text("detailsLabel", "Link text on the catalogue cards"),
+        text("seoTitle", "Google title"),
+        textarea("seoDescription", "Google description"),
+        text("title", "Heading", { help: BOLD_HELP }),
+        text("callLabel", "Call button"),
+        text("whatsappLabel", "WhatsApp button"),
+        textarea("whatsappMessage", "Pre-filled WhatsApp message"),
+        text("priceNote", "Line under the price"),
+        text("stepsTitle", "Steps heading"),
+        textList("steps", "Steps", { itemLabel: "Step" }),
+        text("deliveryTitle", "Delivery heading"),
+        textarea("deliveryText", "Delivery text"),
+        text("relatedTitle", "Related items heading"),
+        text("faqTitle", "Questions heading"),
+        list("faqs", "Questions and answers", [text("question", "Question"), textarea("answer", "Answer")], {
+          itemLabel: "Question",
+          titleKey: "question",
+        }),
       ],
     },
     {

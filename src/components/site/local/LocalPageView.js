@@ -1,40 +1,19 @@
 import Link from "next/link";
-import { ArrowRight, Check, ChevronRight, IndianRupee, MapPin, Phone, Plus, Truck } from "lucide-react";
+import { ArrowRight, Check, IndianRupee, MapPin, Phone, Plus, Truck } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { Button, Card, Reveal, Section, SectionHeading, toTel, toWhatsApp } from "@/components/ui";
 import { SITE_URL } from "@/lib/site-url";
 import { RichText } from "../RichText";
 import DarkHero from "../services/DarkHero";
 import PageCta from "../services/PageCta";
-import { areaPath, fillTemplate, jsonLdHtml, localPages, paragraphs, servicePath } from "./utils";
+import FaqCall, { answerWithPhone } from "../FaqCall";
+import Breadcrumbs, { breadcrumbJsonLd } from "./Breadcrumbs";
+import { areaPath, fillTemplate, jsonLdHtml, localPages, paragraphs, phoneText, servicePath } from "./utils";
 
 // One landing page: a service (kind "service", /services/<slug>) or an area
 // served (kind "area", /areas/<slug>). Built to answer one search, e.g.
 // "LED wall on rent in Mohali": the heading says it, the text explains it,
 // and the links lead to the matching areas or services.
-
-function Breadcrumbs({ items }) {
-  return (
-    <nav aria-label="Breadcrumb" className="border-b border-white/10 bg-ink-950">
-      <ol className="container-x flex flex-wrap items-center gap-1.5 py-3 text-xs text-ink-400">
-        {items.map((item, i) => (
-          <li key={i} className="flex items-center gap-1.5">
-            {i > 0 && <ChevronRight className="size-3 text-ink-600" aria-hidden="true" />}
-            {item.href ? (
-              <Link href={item.href} className="transition hover:text-white">
-                {item.label}
-              </Link>
-            ) : (
-              <span aria-current="page" className="text-ink-200">
-                {item.label}
-              </span>
-            )}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
 
 function LinkCard({ href, title, text, label }) {
   return (
@@ -86,11 +65,13 @@ export default function LocalPageView({ kind, page, local, site }) {
   const services = localPages(local?.services);
   const areas = localPages(local?.areas);
   const path = isService ? servicePath(page.slug) : areaPath(page.slug);
-  const vars = { area: page.name, name: page.name };
+  const vars = { area: page.name, name: page.name, phone: phoneText(contact.primaryPhone) };
 
   const highlights = (page.highlights ?? []).filter(Boolean);
   const sections = (page.sections ?? []).filter((s) => s?.heading || s?.body);
-  const faqs = (page.faqs ?? []).filter((f) => f?.question);
+  const faqs = (page.faqs ?? [])
+    .filter((f) => f?.question)
+    .map((f) => ({ question: fillTemplate(f.question, vars), answer: fillTemplate(f.answer, vars) }));
   const localities = (page.localities ?? []).filter(Boolean);
 
   const callHref = contact.primaryPhone ? toTel(contact.primaryPhone) : "";
@@ -105,22 +86,14 @@ export default function LocalPageView({ kind, page, local, site }) {
     { label: page.name },
   ];
 
+  const toUrl = (href) => new URL(href, SITE_URL).href;
   const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: crumbs.map((c, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        name: c.label,
-        item: new URL(c.href ?? path, SITE_URL).href,
-      })),
-    },
+    breadcrumbJsonLd(crumbs, toUrl, toUrl(path)),
     {
       "@context": "https://schema.org",
       "@type": "Service",
       name: isService ? page.name : `Event equipment rental in ${page.name}`,
-      description: page.seoDescription || page.intro,
+      description: fillTemplate(page.seoDescription || page.intro, vars),
       url: new URL(path, SITE_URL).href,
       provider: { "@id": `${SITE_URL}/#business` },
       areaServed: isService
@@ -130,7 +103,11 @@ export default function LocalPageView({ kind, page, local, site }) {
     faqs.length > 0 && {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer ?? "" } })),
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: answerWithPhone(f.answer, contact.primaryPhone) },
+      })),
     },
   ].filter(Boolean);
 
@@ -265,7 +242,7 @@ export default function LocalPageView({ kind, page, local, site }) {
               <div>
                 <SectionHeading title={labels.serviceAreasTitle} align="left" />
                 <div className="mt-6">
-                  <Chips items={areas.map((a) => ({ label: a.name, href: areaPath(a.slug) }))} icon={MapPin} linked />
+                  <Chips items={areas.map((a) => ({ label: `${page.name} in ${a.name}`, href: areaPath(a.slug) }))} icon={MapPin} linked />
                 </div>
               </div>
             )}
@@ -319,7 +296,8 @@ export default function LocalPageView({ kind, page, local, site }) {
                     <Plus className="size-4" />
                   </span>
                 </summary>
-                {f.answer && <p className="px-5 pb-6 text-base leading-relaxed text-ink-600 sm:px-6">{f.answer}</p>}
+                {f.answer && <p className="px-5 pb-4 text-base leading-relaxed text-ink-600 sm:px-6">{f.answer}</p>}
+                <FaqCall contact={contact} />
               </details>
             ))}
           </div>

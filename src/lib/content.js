@@ -4,6 +4,7 @@ import { cache } from "react";
 import { DEFAULT_CONTENT, PAGE_SLUGS } from "@/content/defaults";
 import { mergeContent } from "@/content/merge";
 import { PAGE_SCHEMAS } from "@/content/schemas";
+import { fillTemplate, phoneText } from "@/components/site/local/utils";
 import { createSupabasePublicClient } from "@/lib/supabase/server";
 
 // Loads one page's content: the admin's saved copy merged over the defaults.
@@ -37,10 +38,13 @@ export const getPageContent = cache(async (slug) => {
 // the root layout turns it into a full URL.
 const SHARE_IMAGE = "/opengraph-image";
 
-export function buildPageMetadata(site, { title, description, path, keywords }) {
-  const clean = String(title ?? "").trim();
+// {phone} in a title or description becomes the main phone number, so it shows
+// in the Google result itself.
+export function buildPageMetadata(site, { title, description, path, keywords, vars = {} }) {
+  const fill = (text) => fillTemplate(String(text ?? ""), { phone: phoneText(site.contact?.primaryPhone), ...vars }).trim();
+  const clean = fill(title);
   const fullTitle = clean ? `${clean} | ${site.businessName}` : site.businessName;
-  const desc = String(description ?? "").trim() || undefined;
+  const desc = fill(description) || undefined;
   const words = (Array.isArray(keywords) ? keywords : []).map((k) => String(k ?? "").trim()).filter(Boolean);
   return {
     title: fullTitle,
