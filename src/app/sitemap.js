@@ -1,12 +1,14 @@
 import { areaPath, localPages, servicePath } from "@/components/site/local/utils";
+import { productItems, productPath } from "@/components/site/products/items";
 import { PAGE_SCHEMAS } from "@/content/schemas";
 import { getPageContent } from "@/lib/content";
 import { SITE_URL } from "@/lib/site-url";
 
-// Every public page: the editable pages plus each service and area landing page.
+// Every public page: the editable pages, each service and area landing page,
+// and each catalogue item's own page.
 export default async function sitemap() {
   const now = new Date();
-  const local = await getPageContent("local");
+  const [local, products] = await Promise.all([getPageContent("local"), getPageContent("products")]);
   const entry = (path, priority, changeFrequency = "weekly") => ({ url: `${SITE_URL}${path}`, lastModified: now, changeFrequency, priority });
 
   const pages = Object.entries(PAGE_SCHEMAS)
@@ -17,5 +19,6 @@ export default async function sitemap() {
     ...pages,
     ...localPages(local.services).map((p) => entry(servicePath(p.slug), 0.9)),
     ...localPages(local.areas).map((p) => entry(areaPath(p.slug), 0.9)),
+    ...productItems(products).map((item) => entry(productPath(item), 0.8)),
   ];
 }

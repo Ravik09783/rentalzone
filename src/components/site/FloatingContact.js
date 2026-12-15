@@ -6,6 +6,7 @@ import { FileText, Mail, Phone, Plus, X } from "lucide-react";
 import { FaFacebookMessenger, FaWhatsapp } from "react-icons/fa6";
 import { toTel, toWhatsApp } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { phoneText } from "./local/utils";
 
 // Always-reachable contact actions.
 //   Desktop: a speed-dial in the bottom-right corner.
@@ -74,7 +75,8 @@ export default function FloatingContact({ site }) {
           {contact.primaryPhone && (
             <a href={toTel(contact.primaryPhone)} className="flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-white">
               <Phone className="size-5" />
-              {labels.callLabel}
+              {/* The number itself, so it is always on screen on phones. */}
+              {phoneText(contact.primaryPhone) || labels.callLabel}
             </a>
           )}
           {whatsapp && (

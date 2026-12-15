@@ -1,9 +1,10 @@
 import { Phone, Plus } from "lucide-react";
 import { Button, Card, IconBox, Reveal, Section, SectionHeading } from "@/components/ui";
+import FaqCall, { answerWithPhone } from "../FaqCall";
 
 // Accessible accordion built on <details>/<summary>: works without JavaScript,
 // and the shared `name` keeps one answer open at a time.
-export default function Faq({ content }) {
+export default function Faq({ content, contact }) {
   const items = (content?.items ?? []).filter((item) => item.question);
   if (items.length === 0) return null;
 
@@ -13,7 +14,7 @@ export default function Faq({ content }) {
     mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer ?? "" },
+      acceptedAnswer: { "@type": "Answer", text: answerWithPhone(item.answer, contact?.primaryPhone) },
     })),
   };
 
@@ -53,7 +54,8 @@ export default function Faq({ content }) {
                     <Plus className="size-4" />
                   </span>
                 </summary>
-                {item.answer && <p className="px-5 pb-6 text-base leading-relaxed text-ink-600 sm:px-6">{item.answer}</p>}
+                {item.answer && <p className="px-5 pb-4 text-base leading-relaxed text-ink-600 sm:px-6">{item.answer}</p>}
+                <FaqCall contact={contact} />
               </details>
             ))}
           </div>

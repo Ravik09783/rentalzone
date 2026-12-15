@@ -21,7 +21,7 @@ export const defaults = {
   seo: {
     title: "Event Services on Rent: DJ, LED Wall, Sound, Decor & Photography",
     description:
-      "DJ and sound systems, LED walls, projectors, stage lights, photography, drone shoots, flower decoration and event packages in Zirakpur, Mohali, Chandigarh, Panchkula, Kharar and Dera Bassi since 2008.",
+      "DJ, sound, LED walls, projectors, stage lights, photography, drone shoots and flower decoration in Zirakpur, Mohali, Chandigarh & Panchkula. Call {phone}.",
     keywords: ["event services Zirakpur","event management Mohali","wedding DJ and decoration","photographer Zirakpur","drone shoot Mohali","flower decoration Zirakpur","stage lighting on rent","shaadi ka pura intezaam","phoolon ki sajavat","शादी के लिए डीजे"],
   },
   // `title` and `subtitle` are the hero heading and subheading (kept at the top

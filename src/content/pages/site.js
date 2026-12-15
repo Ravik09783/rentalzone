@@ -71,6 +71,19 @@ export const defaults = {
   search: {
     googleVerification: "",
   },
+  // The Google Business Profile: its rating shows in the top bar, and its link
+  // tells Google the profile and this website are the same business.
+  google: {
+    rating: "4.9",
+    reviewCount: "18",
+    label: "on Google",
+    profileUrl: "",
+    reviewUrl: "",
+  },
+  topBar: {
+    show: true,
+    text: "DJ, LED wall, sound & projector on rent in Zirakpur, Mohali, Chandigarh & Panchkula",
+  },
   stickyContact: {
     callLabel: "Call now",
     whatsappLabel: "WhatsApp",
@@ -165,6 +178,28 @@ export const schema = {
         list("bottomLinks", "Bottom links", [text("label", "Text"), link("href", "Goes to", { linkOnly: true })], {
           itemLabel: "Link",
           titleKey: "label",
+        }),
+      ],
+    },
+    {
+      title: "Top bar",
+      key: "topBar",
+      description: "The thin bar above the header on every page, with the phone numbers (from Contact details) and the Google rating.",
+      fields: [boolean("show", "Show the top bar"), text("text", "Text (large screens)")],
+    },
+    {
+      title: "Google Business Profile",
+      key: "google",
+      description: "Your listing on Google Maps. Keep the rating and review count in step with Google; the links connect your profile and this website.",
+      fields: [
+        text("rating", "Rating", { help: "For example 4.9. Leave empty to hide the rating." }),
+        text("reviewCount", "Number of reviews", { help: "For example 18." }),
+        text("label", "Text after the rating"),
+        text("profileUrl", "Profile link", {
+          help: "In Google Maps open your business → Share → Copy link, and paste it here.",
+        }),
+        text("reviewUrl", "“Write a review” link", {
+          help: "In your Business Profile choose “Ask for reviews” and paste the link. Shown as a “Review us” link in the top bar; also handy to send to customers.",
         }),
       ],
     },

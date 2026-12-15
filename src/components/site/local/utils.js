@@ -30,6 +30,10 @@ export const areaPath = (slug) => `/areas/${slug}`;
 export const fillTemplate = (template, vars) =>
   String(template ?? "").replace(/\{(\w+)\}/g, (match, key) => (vars[key] !== undefined ? vars[key] : match));
 
+// "+91 79865 84344" → "79865 84344": how the number reads in text and in
+// Google snippets ({phone} in titles, descriptions and answers).
+export const phoneText = (phone) => String(phone ?? "").replace(/^\+?91[\s-]*/, "").trim();
+
 // Body text: one paragraph per line, empty lines dropped.
 export const paragraphs = (text) =>
   String(text ?? "")
